@@ -2,66 +2,38 @@
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>116 台中市英語教甄｜全科互動複習系統 v2.0</title>
-  <!-- Tailwind CSS CDN -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="116 教甄刷題" />
+  <title>116 台中市英語教甄｜全科互動複習系統 v2.1</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Noto Sans TC -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+            sans: ['"Noto Sans TC"', 'Inter', '"PingFang TC"', 'system-ui', 'sans-serif']
           },
           colors: {
             brand: {
-              DEFAULT: '#3D4D8C',
-              hover: '#2F3D73',
-              light: '#EEF1FA',
-            },
-            accent: {
-              DEFAULT: '#10B981',
-              light: '#ECFDF5',
-            },
-            studio: '#F6F7FB',
+              DEFAULT: '#4F46E5',
+              dark: '#4338CA',
+              light: '#EEF2FF'
+            }
           }
         }
       }
-    }
+    };
   </script>
   <style>
     body {
-      background-color: #F6F7FB;
-      color: #1E293B;
+      font-family: "Noto Sans TC", Inter, "PingFang TC", system-ui, -apple-system, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
-
-    /* 3D 翻面學習卡樣式 */
-    .perspective-1200 {
-      perspective: 1200px;
-    }
-    .flip-card-inner {
-      position: relative;
-      width: 100%;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-style: preserve-3d;
-    }
-    .flip-card-inner.is-flipped {
-      transform: rotateY(180deg);
-    }
-    .flip-card-face {
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-    }
-    .flip-card-back {
-      transform: rotateY(180deg);
-    }
-
-    /* 隱藏捲軸但保留手機橫向滑動 */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -69,1818 +41,1902 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-
-    /* 友善列印樣式：專為考前錯題與概念攻略 A4 輸出優化 */
     @media print {
-      body {
-        background-color: #FFFFFF !important;
-        color: #0F172A !important;
-        font-size: 10.5pt;
-      }
       .no-print {
         display: none !important;
       }
-      .print-only {
-        display: block !important;
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
       }
       .print-break-inside-avoid {
         break-inside: avoid;
-        page-break-inside: avoid;
-      }
-      .print-shadow-none {
-        box-shadow: none !important;
-        border: 1px solid #CBD5E1 !important;
-      }
-      main {
-        max-width: 100% !important;
-        padding: 0 !important;
-        margin: 0 !important;
       }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-brand-light selection:text-brand">
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
-  <!-- ==================== 頂部整合資訊列 ==================== -->
-  <header class="bg-white border-b border-slate-200/90 sticky top-0 z-30 no-print">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- 標題與連線狀態 -->
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-2xl bg-brand text-white flex items-center justify-center font-bold text-base shadow-sm shrink-0">
+  <!-- 頂部導覽列 -->
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30 no-print">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-brand text-white flex items-center justify-center font-bold text-base shadow-sm shrink-0">
           116
         </div>
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-base sm:text-lg font-bold text-slate-800 leading-tight">
-              116 台中市英語教甄｜全科互動複習系統
-            </h1>
-            <span id="connBadge" class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
-              <span id="connDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
-              <span id="connText">本機離線</span>
-            </span>
-          </div>
-          <p class="text-xs text-slate-500 hidden sm:block mt-0.5">
-            全科概念學習卡 × 基礎概念題 × 進階情境題 × 考前錯題攻略 v2.0
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">
+            116 台中市英語教甄｜全科互動複習系統
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 truncate">
+            全科學習卡 × 基礎概念題 × 進階情境題 × 考前攻略 v2.1
           </p>
         </div>
       </div>
 
-      <!-- 快速操作按鈕 -->
-      <div class="flex items-center gap-2 flex-wrap">
-        <button id="pendingQueueBtn" onclick="retryPendingQueue()" class="hidden px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs sm:text-sm font-semibold transition">
-          ⏳ 待同步 <span id="pendingCountNum">0</span> 筆
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="pendingSyncBtn" type="button" class="hidden px-2.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-bold transition flex items-center gap-1">
+          <span>⏳ 待同步</span>
+          <span id="pendingSyncCount" class="px-1.5 py-0.5 rounded-full bg-amber-600 text-white text-[10px]">0</span>
         </button>
-        <button id="quickSyncBtn" onclick="syncFromGoogleSheet()" class="px-3.5 py-2 rounded-xl bg-accent/10 hover:bg-accent/20 text-emerald-800 border border-emerald-200/80 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
-          <span>🔄 同步最新題庫</span>
+        <button id="syncNowBtn" type="button" class="px-3 py-2 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
+          <span>🔄</span>
+          <span class="hidden sm:inline">同步最新題庫</span>
+          <span class="sm:hidden">同步</span>
         </button>
-        <button id="openSettingsBtn" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
-          <span>⚙️ 試算表串接設定</span>
+        <button id="openSettingsBtn" type="button" class="px-2.5 sm:px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition flex items-center gap-1">
+          <span>⚙️</span>
+          <span class="hidden md:inline">試算表串接設定</span>
         </button>
       </div>
     </div>
-
-    <!-- 4 格簡潔 KPI 狀態條 -->
-    <div class="bg-studio/80 border-t border-slate-100">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
-        <div class="bg-white rounded-2xl py-2 px-3 border border-slate-200/70 shadow-2xs">
-          <div class="text-[11px] text-slate-500 font-medium">總概念卡數</div>
-          <div id="kpiConcepts" class="text-lg font-bold text-slate-800">0</div>
-        </div>
-        <div class="bg-white rounded-2xl py-2 px-3 border border-slate-200/70 shadow-2xs">
-          <div class="text-[11px] text-slate-500 font-medium">互動選擇題數</div>
-          <div id="kpiQuestions" class="text-lg font-bold text-slate-800">0</div>
-        </div>
-        <div class="bg-[#FEE2E2]/60 rounded-2xl py-2 px-3 border border-[#FECACA]">
-          <div class="text-[11px] text-[#DC2626] font-semibold">🔴 待消紅燈總數</div>
-          <div id="kpiRedTotal" class="text-lg font-bold text-[#DC2626]">0</div>
-        </div>
-        <div class="bg-accent-light rounded-2xl py-2 px-3 border border-emerald-200">
-          <div class="text-[11px] text-emerald-700 font-semibold">🎯 全科精熟率</div>
-          <div id="kpiMasteryRate" class="text-lg font-bold text-emerald-700">0%</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 四大互動模式分頁 -->
-    <nav class="max-w-5xl mx-auto px-4 sm:px-6 pt-2 flex gap-1.5 overflow-x-auto no-scrollbar border-t border-slate-100">
-      <button data-mode="flashcard" class="mode-tab shrink-0 px-4 py-2.5 text-sm font-semibold rounded-t-xl border-b-2 transition">
-        🃏 概念學習
-      </button>
-      <button data-mode="basic" class="mode-tab shrink-0 px-4 py-2.5 text-sm font-semibold rounded-t-xl border-b-2 transition">
-        📘 基礎題（概念選擇）
-      </button>
-      <button data-mode="advanced" class="mode-tab shrink-0 px-4 py-2.5 text-sm font-semibold rounded-t-xl border-b-2 transition">
-        🎯 進階題（情境應用）
-      </button>
-      <button data-mode="guide" class="mode-tab shrink-0 px-4 py-2.5 text-sm font-semibold rounded-t-xl border-b-2 transition">
-        📖 考前錯題與概念攻略
-      </button>
-    </nav>
   </header>
 
-  <!-- ==================== 主內容區 ==================== -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5">
+  <!-- 主內容區 -->
+  <main class="max-w-5xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 flex-1">
 
-    <!-- 全科動態三層篩選器（適用模式 1–3） -->
-    <section id="filterBar" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 mb-5 space-y-3 no-print">
+    <!-- 頂部 KPI 儀表板 -->
+    <section class="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-3 mb-4 no-print">
+      <div class="bg-white rounded-2xl p-3 border border-slate-200/80 shadow-xs text-center">
+        <div class="text-[11px] font-medium text-slate-500">概念學習卡</div>
+        <div id="kpiCards" class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">0</div>
+      </div>
+      <div class="bg-white rounded-2xl p-3 border border-slate-200/80 shadow-xs text-center">
+        <div class="text-[11px] font-medium text-slate-500">選擇題庫</div>
+        <div id="kpiQuestions" class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">0</div>
+      </div>
+      <div class="bg-rose-50/70 rounded-2xl p-3 border border-rose-200/70 shadow-xs text-center">
+        <div class="text-[11px] font-semibold text-rose-700">🔴 紅燈</div>
+        <div id="kpiRed" class="text-lg sm:text-xl font-bold text-rose-700 mt-0.5">0</div>
+      </div>
+      <div class="bg-amber-50/70 rounded-2xl p-3 border border-amber-200/70 shadow-xs text-center">
+        <div class="text-[11px] font-semibold text-amber-700">🟡 黃燈</div>
+        <div id="kpiYellow" class="text-lg sm:text-xl font-bold text-amber-700 mt-0.5">0</div>
+      </div>
+      <div class="bg-emerald-50/70 rounded-2xl p-3 border border-emerald-200/70 shadow-xs text-center">
+        <div class="text-[11px] font-semibold text-emerald-700">🟢 綠燈</div>
+        <div id="kpiGreen" class="text-lg sm:text-xl font-bold text-emerald-700 mt-0.5">0</div>
+      </div>
+      <div class="bg-indigo-50/70 rounded-2xl p-3 border border-indigo-200/70 shadow-xs text-center">
+        <div class="text-[11px] font-semibold text-indigo-700">整體精熟率</div>
+        <div id="kpiMastery" class="text-lg sm:text-xl font-bold text-indigo-700 mt-0.5">0%</div>
+      </div>
+    </section>
+
+    <!-- 四大模式分頁 -->
+    <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar border-b border-slate-200 mb-4 no-print" aria-label="複習模式切換">
+      <button type="button" data-mode="flashcard" class="mode-tab shrink-0 px-4 py-2.5 text-sm font-bold rounded-t-xl border-b-2 transition">
+        📚 概念學習卡
+      </button>
+      <button type="button" data-mode="basic" class="mode-tab shrink-0 px-4 py-2.5 text-sm font-bold rounded-t-xl border-b-2 transition">
+        📝 基礎概念題
+      </button>
+      <button type="button" data-mode="advanced" class="mode-tab shrink-0 px-4 py-2.5 text-sm font-bold rounded-t-xl border-b-2 transition">
+        🎯 進階情境題
+      </button>
+      <button type="button" data-mode="guide" class="mode-tab shrink-0 px-4 py-2.5 text-sm font-bold rounded-t-xl border-b-2 transition">
+        📋 考前錯題與概念攻略
+      </button>
+    </nav>
+
+    <!-- 全科動態四層篩選器（適用模式 1–3） -->
+    <section id="filterBar" class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-xs border border-slate-200/80 mb-5 space-y-3 no-print">
+      <!-- 關鍵字即時搜尋 -->
+      <div class="relative flex items-center">
+        <span class="absolute left-3.5 text-slate-400 text-sm pointer-events-none">🔍</span>
+        <input id="searchInput" type="text" placeholder="即時搜尋編號、主題、考點或口訣（例：偏義、CLIL、SFBT、倒裝）..."
+          class="w-full pl-9 pr-16 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition" />
+        <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition">
+          清除 ✕
+        </button>
+      </div>
+
       <!-- 第一層：考科群組 -->
-      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
         <span class="text-xs font-bold text-slate-400 mr-1 shrink-0">考科群組</span>
         <div id="groupFilterWrap" class="flex items-center gap-1.5"></div>
       </div>
 
-      <!-- 第二層：細分科目（動態依群組過濾） -->
+      <!-- 第二層：細分科目 -->
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 border-t border-slate-100">
         <span class="text-xs font-bold text-slate-400 mr-1 shrink-0">細分科目</span>
         <div id="subjectFilterWrap" class="flex items-center gap-1.5"></div>
       </div>
 
-      <!-- 第三層：熟練度篩選 ＋ 排序／洗牌 -->
+      <!-- 第三層：主題分類動態子篩選 -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 border-t border-slate-100">
+        <span class="text-xs font-bold text-slate-400 mr-1 shrink-0">主題分類</span>
+        <div id="categoryFilterWrap" class="flex items-center gap-1.5"></div>
+      </div>
+
+      <!-- 第四層：熟練度 ＋ 依序／隨機 -->
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           <span class="text-xs font-bold text-slate-400 mr-1 shrink-0">熟練度</span>
           <div id="statusFilterWrap" class="flex items-center gap-1.5"></div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <button id="shuffleBtn" onclick="shuffleCurrentPool()" class="px-3 py-1.5 rounded-xl bg-brand-light hover:bg-brand/15 text-brand text-xs sm:text-sm font-semibold transition">
-            🔀 隨機洗牌
+          <button id="shuffleBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition">
+            📋 順序：依序
           </button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 模式 1：🃏 概念學習（3D 翻面學習卡） ==================== -->
+    <!-- ==================== 模式 1：概念學習卡 ==================== -->
     <section id="viewFlashcard" class="hidden space-y-4">
-      <div class="flex items-center justify-between text-xs sm:text-sm text-slate-500 px-1">
-        <span id="fcCounter" class="font-bold text-slate-700">第 1 / 29 張</span>
-        <span class="hidden sm:inline text-slate-400">快捷鍵：空白鍵（Space）翻面｜← → 切換卡片</span>
+      <!-- 進度與快速跳轉控制列 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-600 px-0.5">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="fcCounter" class="font-bold text-slate-800">第 0 / 0 張</span>
+          <select id="fcQuickSelect" aria-label="快速跳轉概念卡"
+            class="max-w-[210px] sm:max-w-[280px] px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand/30">
+          </select>
+        </div>
+        <button id="fcDirToggleBtn" type="button" class="px-3 py-1.5 rounded-xl bg-brand-light hover:bg-indigo-100 text-brand text-xs sm:text-sm font-bold transition">
+          📑 展開目錄
+        </button>
       </div>
+
       <div class="w-full h-2 bg-slate-200/80 rounded-full overflow-hidden">
         <div id="fcProgressBar" class="h-full bg-brand rounded-full transition-all duration-300" style="width: 0%"></div>
       </div>
 
+      <!-- 概念目錄面板 -->
+      <div id="fcDirPanel" class="hidden bg-white rounded-3xl p-4 sm:p-5 border border-indigo-200/80 shadow-xs space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+          <div class="text-sm font-bold text-slate-800">📑 概念目錄（點擊任一張立即跳轉複習）</div>
+          <button id="fcDirCloseBtn" type="button" class="text-xs font-semibold text-slate-400 hover:text-slate-600 px-2 py-1">收合 ✕</button>
+        </div>
+        <div id="fcDirList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-72 overflow-y-auto pr-1"></div>
+      </div>
+
       <!-- 空狀態 -->
-      <div id="fcEmptyState" class="hidden bg-white rounded-3xl p-10 text-center border border-slate-200 shadow-sm">
-        <div class="text-4xl mb-3">✨</div>
-        <h3 class="text-lg font-bold text-slate-800 mb-1">目前篩選條件下沒有概念卡</h3>
-        <p class="text-sm text-slate-500 mb-4">切換其他科目或點選「全部」熟練度繼續複習。</p>
-        <button onclick="resetAllFilters()" class="px-4 py-2 rounded-xl bg-brand text-white text-sm font-semibold hover:bg-brand-hover transition">
-          重設篩選條件
+      <div id="fcEmptyState" class="hidden bg-white rounded-3xl p-10 text-center border border-slate-200/80 space-y-3">
+        <div class="text-3xl">🔎</div>
+        <div class="text-base font-bold text-slate-700">目前篩選條件下沒有符合的概念學習卡</div>
+        <button id="fcResetFilterBtn" type="button" class="px-4 py-2 rounded-xl bg-brand text-white text-sm font-semibold hover:bg-brand-dark transition">
+          重設所有篩選條件
         </button>
       </div>
 
-      <!-- 3D 翻面卡片 -->
-      <div id="fcCardWrapper" class="perspective-1200 w-full max-w-2xl mx-auto">
-        <div id="fcCardInner" class="flip-card-inner cursor-pointer min-h-[340px] sm:min-h-[380px]">
-          
-          <!-- 正面 -->
-          <div class="flip-card-face absolute inset-0 bg-white rounded-3xl shadow-md border border-slate-200/90 p-6 sm:p-8 flex flex-col justify-between">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span id="fcIdFront" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-bold">EA-01</span>
-                <span id="fcSubjectFront" class="px-2.5 py-1 rounded-lg bg-brand-light text-brand text-xs font-bold">教育行政</span>
-                <span id="fcTopicFront" class="text-xs text-slate-500 font-medium">領導理論</span>
-              </div>
-              <span id="fcStatusFront" class="px-2.5 py-1 rounded-full text-xs font-bold">🔴 紅燈</span>
+      <!-- 學習卡主體 -->
+      <div id="fcCardWrapper" class="space-y-4">
+        <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-5 sm:p-8 min-h-[290px] flex flex-col justify-between transition">
+          <!-- 卡片標頭 -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="fcId" class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700"></span>
+              <span id="fcSubject" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700"></span>
+              <span id="fcCategory" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600"></span>
             </div>
+            <span id="fcStatusBadge" class="text-xs font-bold px-3 py-1 rounded-full"></span>
+          </div>
 
-            <div class="my-6 text-center px-2">
-              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold mb-2">核心考點</div>
-              <h2 id="fcFrontText" class="text-xl sm:text-2xl font-bold text-slate-800 leading-relaxed whitespace-pre-line">
-                載入中...
-              </h2>
-            </div>
+          <!-- 正面題目區 -->
+          <div class="py-6 sm:py-8 space-y-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">核心考點提問</div>
+            <h2 id="fcFront" class="text-lg sm:text-2xl font-bold text-slate-900 leading-relaxed whitespace-pre-line"></h2>
 
-            <div class="flex items-center justify-between pt-3 border-t border-slate-100 text-xs text-slate-400">
-              <span>複習 <strong id="fcFrontRevCount" class="text-slate-600">0</strong> 次</span>
-              <span class="font-semibold text-brand">點擊卡片或按 Space 翻看解析 ↻</span>
+            <!-- 提示展開 -->
+            <div id="fcHintArea" class="pt-2">
+              <button id="fcShowHintBtn" type="button" class="text-xs sm:text-sm font-semibold text-indigo-600 hover:text-indigo-800 bg-indigo-50/80 hover:bg-indigo-100 px-3.5 py-2 rounded-xl transition">
+                💡 顯示記憶提示
+              </button>
+              <div id="fcHintText" class="hidden mt-2.5 p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/70 text-xs sm:text-sm text-amber-900 leading-relaxed"></div>
             </div>
           </div>
 
-          <!-- 背面 -->
-          <div class="flip-card-face flip-card-back absolute inset-0 bg-white rounded-3xl shadow-md border-2 border-brand/25 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
-            <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
-              <div class="flex items-center gap-2">
-                <span id="fcIdBack" class="px-2.5 py-1 rounded-lg bg-brand text-white font-mono text-xs font-bold">EA-01</span>
-                <span class="text-xs font-bold text-brand">核心解析與概念精華</span>
-              </div>
-              <span id="fcStatusBack" class="px-2.5 py-1 rounded-full text-xs font-bold">🔴 紅燈</span>
+          <!-- 背面詳解區 -->
+          <div id="fcBackPanel" class="hidden pt-5 border-t-2 border-dashed border-slate-200 space-y-4">
+            <div>
+              <div class="text-xs font-bold text-emerald-700 mb-1.5">✅ 核心解析與考點對照</div>
+              <div id="fcBack" class="text-sm sm:text-base text-slate-800 leading-relaxed whitespace-pre-line bg-emerald-50/50 border border-emerald-200/60 rounded-2xl p-4"></div>
             </div>
-
-            <div class="my-4 space-y-3.5 text-left flex-1">
-              <div id="fcBackText" class="text-base sm:text-lg text-slate-800 leading-relaxed font-medium whitespace-pre-line"></div>
-              <div class="bg-amber-50 border border-amber-200/80 rounded-2xl p-3.5 text-sm text-amber-950">
-                <div class="font-bold text-amber-800 mb-1">💡 記憶口訣／破題線索</div>
-                <div id="fcHintText" class="leading-relaxed"></div>
-              </div>
-              <div id="fcNoteBox" class="text-xs sm:text-sm text-slate-600 bg-slate-50 rounded-xl p-3 border border-slate-100">
-                <span class="font-semibold text-slate-700">📌 備註：</span><span id="fcNoteText"></span>
-              </div>
+            <div id="fcNoteBox" class="hidden text-xs sm:text-sm text-slate-600 bg-slate-50 border border-slate-200/70 rounded-2xl p-3.5">
+              <span class="font-bold text-slate-700">📌 備考補充：</span>
+              <span id="fcNote"></span>
             </div>
-
-            <div class="flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-slate-100">
-              <span>複習次數：<strong id="fcBackRevCount" class="text-slate-600">0</strong></span>
-              <span>最後複習：<strong id="fcLastReview" class="text-slate-600">尚未複習</strong></span>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pt-1">
+              <span id="fcMetaInfo"></span>
+              <span id="fcCurrentErrorReason" class="font-semibold text-rose-600"></span>
             </div>
           </div>
 
-        </div>
-      </div>
-
-      <!-- 底部三個評估按鈕 ＋ 錯因快速標籤 -->
-      <div id="fcActionArea" class="max-w-2xl mx-auto space-y-3 pt-2">
-        <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
-          <button onclick="rateFlashcard('🔴 紅燈')" class="py-3.5 px-2 rounded-2xl bg-[#FEE2E2] hover:bg-[#FECACA] text-[#DC2626] border border-[#FCA5A5] font-bold text-sm sm:text-base transition active:scale-95 shadow-xs flex flex-col items-center gap-0.5">
-            <span>🔴 忘記了</span>
-            <span class="text-[11px] font-medium opacity-80">待加強</span>
-          </button>
-          <button onclick="rateFlashcard('🟡 黃燈')" class="py-3.5 px-2 rounded-2xl bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#B45309] border border-[#FCD34D] font-bold text-sm sm:text-base transition active:scale-95 shadow-xs flex flex-col items-center gap-0.5">
-            <span>🟡 想一下</span>
-            <span class="text-[11px] font-medium opacity-80">複習中</span>
-          </button>
-          <button onclick="rateFlashcard('🟢 綠燈')" class="py-3.5 px-2 rounded-2xl bg-[#DCFCE7] hover:bg-[#BBF7D0] text-[#15803D] border border-[#86EFAC] font-bold text-sm sm:text-base transition active:scale-95 shadow-xs flex flex-col items-center gap-0.5">
-            <span>🟢 秒答</span>
-            <span class="text-[11px] font-medium opacity-80">已精熟</span>
-          </button>
-        </div>
-
-        <!-- 紅燈錯因快速標籤列（平滑展開） -->
-        <div id="fcErrorReasonBox" class="hidden bg-rose-50 border border-rose-200 rounded-2xl p-4 text-center space-y-2.5 transition-all">
-          <div class="text-xs sm:text-sm font-bold text-rose-800">
-            已標記為 🔴 紅燈！請點選本次卡關原因（點選後自動換下一張）：
+          <!-- 翻面按鈕 -->
+          <div class="pt-5 flex justify-center">
+            <button id="fcFlipBtn" type="button" class="w-full sm:w-auto min-w-[220px] px-6 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold shadow-xs transition">
+              🔄 翻看解析（空白鍵）
+            </button>
           </div>
-          <div id="fcErrorReasonBtns" class="flex flex-wrap justify-center gap-2"></div>
         </div>
 
-        <!-- 上一張／翻面／下一張 -->
-        <div class="flex items-center justify-between pt-1">
-          <button onclick="prevFlashcard()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-semibold transition shadow-2xs">
-            ← 上一張
-          </button>
-          <button onclick="toggleFlip()" class="px-4 py-2.5 rounded-xl bg-brand-light hover:bg-brand/15 text-brand text-sm font-semibold transition">
-            ↻ 翻面
-          </button>
-          <button onclick="nextFlashcard()" class="px-4 py-2.5 rounded-xl bg-brand hover:bg-brand-hover text-white text-sm font-semibold transition shadow-2xs">
-            下一張 →
-          </button>
+        <!-- 熟練度評分與錯因選擇區 -->
+        <div class="bg-white rounded-3xl border border-slate-200/80 p-4 sm:p-5 space-y-4 shadow-xs">
+          <div class="text-xs sm:text-sm font-bold text-slate-600 text-center">評估本次熟練度（點擊即自動同步至試算表）</div>
+          <div class="grid grid-cols-3 gap-2.5">
+            <button type="button" data-rate="🔴 紅燈" class="fc-rate-btn py-3 px-2 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-bold text-xs sm:text-sm transition">
+              🔴 紅燈<span class="hidden sm:inline">（待加強）</span>
+            </button>
+            <button type="button" data-rate="🟡 黃燈" class="fc-rate-btn py-3 px-2 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-700 font-bold text-xs sm:text-sm transition">
+              🟡 黃燈<span class="hidden sm:inline">（複習中）</span>
+            </button>
+            <button type="button" data-rate="🟢 綠燈" class="fc-rate-btn py-3 px-2 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 font-bold text-xs sm:text-sm transition">
+              🟢 綠燈<span class="hidden sm:inline">（已精熟）</span>
+            </button>
+          </div>
+
+          <!-- 五大錯因選擇（選紅燈或黃燈時顯示） -->
+          <div id="fcErrorReasonBox" class="hidden pt-3 border-t border-slate-100 space-y-2">
+            <div class="text-xs font-bold text-rose-700">標記錯因分析（可選，點擊即更新）：</div>
+            <div id="fcErrorChips" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- 上一張 / 下一張 -->
+          <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-100">
+            <button id="fcPrevBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">
+              ← 上一張
+            </button>
+            <button id="fcNextBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-brand hover:bg-brand-dark text-white text-sm font-bold transition">
+              下一張 →
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 模式 2 & 3：基礎題（概念選擇）＆ 進階題（情境應用） ==================== -->
+    <!-- ==================== 模式 2 & 3：基礎概念題 / 進階情境題 ==================== -->
     <section id="viewQuiz" class="hidden space-y-4">
-      <div class="flex items-center justify-between text-xs sm:text-sm text-slate-500 px-1">
-        <span id="qzCounter" class="font-bold text-slate-700">第 1 / 8 題</span>
-        <span id="qzRoundScore" class="font-bold text-brand">本輪答對：0 題</span>
+      <!-- 進度與快速跳轉控制列 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-600 px-0.5">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="qzCounter" class="font-bold text-slate-800">第 0 / 0 題</span>
+          <select id="qzQuickSelect" aria-label="快速跳轉選擇題"
+            class="max-w-[210px] sm:max-w-[280px] px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand/30">
+          </select>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span id="qzScoreBadge" class="font-bold text-brand">本輪答對：0 題</span>
+          <button id="qzDirToggleBtn" type="button" class="px-3 py-1.5 rounded-xl bg-brand-light hover:bg-indigo-100 text-brand text-xs sm:text-sm font-bold transition">
+            📑 展開目錄
+          </button>
+        </div>
       </div>
+
       <div class="w-full h-2 bg-slate-200/80 rounded-full overflow-hidden">
         <div id="qzProgressBar" class="h-full bg-brand rounded-full transition-all duration-300" style="width: 0%"></div>
       </div>
 
+      <!-- 題目目錄面板 -->
+      <div id="qzDirPanel" class="hidden bg-white rounded-3xl p-4 sm:p-5 border border-indigo-200/80 shadow-xs space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+          <div class="text-sm font-bold text-slate-800">📑 題目目錄（點擊任一題立即跳轉作答）</div>
+          <button id="qzDirCloseBtn" type="button" class="text-xs font-semibold text-slate-400 hover:text-slate-600 px-2 py-1">收合 ✕</button>
+        </div>
+        <div id="qzDirList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-72 overflow-y-auto pr-1"></div>
+      </div>
+
       <!-- 空狀態 -->
-      <div id="qzEmptyState" class="hidden bg-white rounded-3xl p-10 text-center border border-slate-200 shadow-sm">
-        <div class="text-4xl mb-3">🎯</div>
-        <h3 class="text-lg font-bold text-slate-800 mb-1">目前篩選條件下沒有選擇題</h3>
-        <p class="text-sm text-slate-500 mb-4">可以切換考科群組或點選「全部」熟練度繼續刷題。</p>
-        <button onclick="resetAllFilters()" class="px-4 py-2 rounded-xl bg-brand text-white text-sm font-semibold hover:bg-brand-hover transition">
-          重設篩選條件
+      <div id="qzEmptyState" class="hidden bg-white rounded-3xl p-10 text-center border border-slate-200/80 space-y-3">
+        <div class="text-3xl">🔎</div>
+        <div class="text-base font-bold text-slate-700">目前篩選條件下沒有符合的選擇題</div>
+        <button id="qzResetFilterBtn" type="button" class="px-4 py-2 rounded-xl bg-brand text-white text-sm font-semibold hover:bg-brand-dark transition">
+          重設所有篩選條件
         </button>
       </div>
 
-      <!-- 選擇題主卡片 -->
-      <div id="qzCard" class="bg-white rounded-3xl shadow-sm border border-slate-200/90 p-5 sm:p-8 space-y-5 max-w-3xl mx-auto">
-        <div class="flex items-center justify-between flex-wrap gap-2">
+      <!-- 選擇題主體 -->
+      <div id="qzCard" class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-5 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
           <div class="flex items-center gap-2 flex-wrap">
-            <span id="qzId" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-bold">QB-01</span>
-            <span id="qzSubject" class="px-2.5 py-1 rounded-lg bg-brand-light text-brand text-xs font-bold">教育行政</span>
-            <span id="qzTopic" class="text-xs text-slate-500 font-medium">領導理論</span>
-            <span id="qzLevelBadge" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">基礎題（概念選擇）</span>
+            <span id="qzId" class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700"></span>
+            <span id="qzSubject" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700"></span>
+            <span id="qzCategory" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600"></span>
           </div>
-          <span id="qzStatusBadge" class="px-2.5 py-1 rounded-full text-xs font-bold">🟡 黃燈</span>
+          <span id="qzStatusBadge" class="text-xs font-bold px-3 py-1 rounded-full"></span>
         </div>
 
-        <!-- 題幹區（進階情境題自動套用寬鬆閱讀框） -->
-        <div id="qzStemWrap" class="rounded-2xl transition">
-          <div id="qzScenarioLabel" class="hidden text-xs font-bold text-brand mb-2 flex items-center gap-1.5">
-            <span>📌 實務情境題幹</span>
-          </div>
-          <div id="qzStem" class="text-base sm:text-lg font-semibold text-slate-800 leading-relaxed whitespace-pre-line"></div>
-        </div>
+        <h2 id="qzQuestion" class="text-base sm:text-xl font-bold text-slate-900 leading-relaxed whitespace-pre-line"></h2>
 
-        <!-- A/B/C/D 四選一大尺寸選項 -->
-        <div id="qzOptions" class="space-y-2.5 pt-1"></div>
+        <!-- 四個選項 -->
+        <div id="qzOptionsWrap" class="space-y-2.5"></div>
 
-        <!-- 作答後回饋與詳解 -->
-        <div id="qzFeedbackArea" class="hidden space-y-4 pt-3 border-t border-slate-100">
-          <div id="qzResultBanner" class="rounded-2xl p-4 border"></div>
+        <!-- 作答回饋與詳解 -->
+        <div id="qzFeedbackBox" class="hidden rounded-2xl p-4 sm:p-5 border space-y-3">
+          <div id="qzFeedbackTitle" class="text-sm sm:text-base font-bold"></div>
+          <div id="qzExplanation" class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line"></div>
 
-          <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/80 space-y-1.5">
-            <div class="text-sm font-bold text-brand">📌 詳解與考點剖析</div>
-            <p id="qzExplanation" class="text-sm sm:text-base text-slate-700 leading-relaxed whitespace-pre-line"></p>
+          <!-- 答錯時可點選錯因 -->
+          <div id="qzErrorReasonBox" class="hidden pt-3 border-t border-rose-200/70 space-y-2">
+            <div class="text-xs font-bold text-rose-700">標記本題錯因（點擊即同步更新至試算表）：</div>
+            <div id="qzErrorChips" class="flex flex-wrap gap-2"></div>
           </div>
 
-          <div class="flex justify-end">
-            <button id="qzNextBtn" onclick="nextQuizQuestion()" class="px-6 py-3 rounded-xl bg-brand hover:bg-brand-hover text-white font-bold text-sm sm:text-base transition shadow-sm">
-              下一題 →
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- 本輪結算摘要 -->
-      <div id="qzSummaryCard" class="hidden bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 max-w-3xl mx-auto space-y-6">
-        <div class="text-center space-y-2">
-          <div class="text-4xl">🏁</div>
-          <h2 class="text-2xl font-bold text-slate-800">本輪測驗完成！</h2>
-          <p id="qzSummaryMsg" class="text-slate-600 text-sm"></p>
-        </div>
-
-        <div class="grid grid-cols-3 gap-3 text-center">
-          <div class="bg-slate-50 rounded-2xl p-3 border border-slate-100">
-            <div class="text-xs text-slate-500">總作答數</div>
-            <div id="sumTotal" class="text-xl font-bold text-slate-800">0</div>
-          </div>
-          <div class="bg-[#DCFCE7]/60 rounded-2xl p-3 border border-[#BBF7D0]">
-            <div class="text-xs text-[#15803D]">答對題數</div>
-            <div id="sumCorrect" class="text-xl font-bold text-[#15803D]">0</div>
-          </div>
-          <div class="bg-brand-light rounded-2xl p-3 border border-brand/20">
-            <div class="text-xs text-brand">正確率</div>
-            <div id="sumAcc" class="text-xl font-bold text-brand">0%</div>
+          <!-- 手動調整燈號 -->
+          <div class="pt-3 border-t border-slate-200/60 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs text-slate-500 font-medium">手動微調熟練度：</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-qzrate="🔴 紅燈" class="qz-rate-btn px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold border border-rose-200">🔴 紅燈</button>
+              <button type="button" data-qzrate="🟡 黃燈" class="qz-rate-btn px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-bold border border-amber-200">🟡 黃燈</button>
+              <button type="button" data-qzrate="🟢 綠燈" class="qz-rate-btn px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold border border-emerald-200">🟢 綠燈</button>
+            </div>
           </div>
         </div>
 
-        <div class="flex flex-wrap justify-center gap-3">
-          <button id="retryWrongBtn" onclick="retryRoundWrong()" class="hidden px-5 py-2.5 rounded-xl bg-[#FEE2E2] hover:bg-[#FECACA] text-[#DC2626] font-bold text-sm transition">
-            🔥 只重測本輪錯題
+        <!-- 上一題 / 下一題 -->
+        <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-100">
+          <button id="qzPrevBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">
+            ← 上一題
           </button>
-          <button onclick="switchMode('guide')" class="px-5 py-2.5 rounded-xl bg-brand hover:bg-brand-hover text-white font-bold text-sm transition">
-            📖 前往考前錯題攻略
-          </button>
-          <button onclick="refreshCurrentView()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
-            ↻ 再刷一輪
+          <button id="qzNextBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-brand hover:bg-brand-dark text-white text-sm font-bold transition">
+            下一題 →
           </button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 模式 4：📖 考前錯題與概念攻略 ==================== -->
-    <section id="viewGuide" class="hidden space-y-6">
-      <!-- 列印專用頁首 -->
-      <div class="hidden print-only border-b-2 border-slate-800 pb-3 mb-4">
-        <h1 class="text-2xl font-bold">116 台中市國小英語專長教甄｜全科考前錯題與概念攻略</h1>
-        <p id="printMeta" class="text-xs text-slate-600 mt-1"></p>
-      </div>
-
-      <!-- 頂部弱點診斷儀表板 -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 print-break-inside-avoid">
-        <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 print-shadow-none space-y-3">
-          <h3 class="text-sm font-bold text-slate-800">📊 各科目 🔴 紅燈待消數量分布</h3>
-          <div id="diagRedBars" class="space-y-2.5"></div>
+    <!-- ==================== 模式 4：考前錯題與概念攻略 ==================== -->
+    <section id="viewGuide" class="hidden space-y-5">
+      <!-- 統計分析兩欄 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-xs space-y-3">
+          <h3 class="text-sm sm:text-base font-bold text-slate-800">📊 各科 🔴 紅燈分布（9 大考科）</h3>
+          <div id="guideSubjectBars" class="space-y-2.5"></div>
         </div>
-        <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 print-shadow-none space-y-3">
-          <h3 class="text-sm font-bold text-slate-800">🔍 五大錯因分布統計</h3>
-          <div id="diagErrorBars" class="space-y-2.5"></div>
+        <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-xs space-y-3">
+          <h3 class="text-sm sm:text-base font-bold text-slate-800">🧩 五大錯因分布統計</h3>
+          <div id="guideErrorBars" class="space-y-2.5"></div>
         </div>
       </div>
 
-      <!-- 攻略篩選與輸出工具列 -->
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3 no-print">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <!-- 範圍切換 -->
-          <div class="flex flex-wrap items-center gap-2">
-            <button data-gscope="red" onclick="setGuideScope('red')" class="gscope-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
-              🔴 只看紅燈（考前急救）
-            </button>
-            <button data-gscope="red_yellow" onclick="setGuideScope('red_yellow')" class="gscope-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
-              🔴 紅燈＋🟡 黃燈（總複習）
-            </button>
-            <button data-gscope="wrong" onclick="setGuideScope('wrong')" class="gscope-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
-              📝 全部曾答錯紀錄
-            </button>
-          </div>
-
-          <!-- 輸出按鈕 -->
-          <div class="flex flex-wrap items-center gap-2">
-            <button onclick="copyMarkdownGuide()" class="px-3.5 py-2 rounded-xl bg-accent-light hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs sm:text-sm font-bold transition">
-              📋 複製 Markdown 攻略
-            </button>
-            <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs sm:text-sm font-bold transition">
-              🖨️ 列印／另存 PDF 考前攻略
-            </button>
-          </div>
+      <!-- 攻略範圍切換與匯出工具 -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/80 shadow-xs flex flex-wrap items-center justify-between gap-3 no-print">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="text-xs font-bold text-slate-400 mr-1">攻略範圍</span>
+          <button type="button" data-scope="red" class="guide-scope-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition">僅看 🔴 紅燈</button>
+          <button type="button" data-scope="red_yellow" class="guide-scope-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition">🔴 紅燈＋🟡 黃燈</button>
+          <button type="button" data-scope="all" class="guide-scope-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition">全部項目</button>
         </div>
-
-        <!-- 依考科群組篩選 -->
-        <div class="flex items-center gap-1.5 pt-2 border-t border-slate-100 overflow-x-auto no-scrollbar">
-          <span class="text-xs font-bold text-slate-400 mr-1 shrink-0">考科群組</span>
-          <div id="guideGroupWrap" class="flex items-center gap-1.5"></div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="copyMarkdownBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold transition">
+            📋 複製 Markdown 攻略
+          </button>
+          <button id="printGuideBtn" type="button" class="px-3.5 py-2 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs sm:text-sm font-bold transition">
+            🖨️ 列印／另存 PDF 考前攻略
+          </button>
         </div>
       </div>
 
-      <!-- 依科目分區輸出攻略內容 -->
-      <div id="guideContent" class="space-y-6"></div>
+      <!-- 攻略清單 -->
+      <div id="guideListContainer" class="space-y-4"></div>
     </section>
 
   </main>
 
-  <!-- ==================== 試算表串接設定彈窗 (Modal) ==================== -->
+  <!-- Google 試算表串接設定 Modal -->
   <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-xl border border-slate-200 space-y-5 max-h-[90vh] overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-xl border border-slate-200 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h2 class="text-lg font-bold text-slate-800">⚙️ Google 試算表雙向同步設定</h2>
-        <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-500 flex items-center justify-center font-bold">✕</button>
+        <h3 class="text-base sm:text-lg font-bold text-slate-900">⚙️ Google 試算表串接設定</h3>
+        <button id="closeSettingsBtn" type="button" class="text-slate-400 hover:text-slate-700 font-bold text-lg px-2">✕</button>
       </div>
 
       <div class="space-y-2">
-        <label for="gasUrlInput" class="block text-sm font-bold text-slate-700">Apps Script 網頁應用程式網址（結尾 /exec）</label>
+        <label for="gasUrlInput" class="block text-xs sm:text-sm font-bold text-slate-700">
+          Apps Script 網頁應用程式網址（結尾為 /exec）
+        </label>
         <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec"
-          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand/40" />
-        <p class="text-xs text-slate-500 leading-relaxed">
-          設定並儲存後，每次翻卡或作答都會自動背景寫回試算表；若遇網路離線，紀錄會安全暫存於待同步佇列中，隨時可一鍵補傳。
+          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-xs sm:text-sm text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand" />
+        <p class="text-[11px] text-slate-500">
+          設定會自動保存在本機瀏覽器中，每次開啟網頁將自動從試算表同步最新全科卡片與題庫。
         </p>
       </div>
 
-      <div class="flex flex-wrap gap-2">
-        <button onclick="saveGasUrl()" class="flex-1 py-2.5 rounded-xl bg-brand hover:bg-brand-hover text-white text-sm font-bold transition">
-          💾 儲存網址
-        </button>
-        <button onclick="testGasPing()" class="px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-sm font-bold transition">
-          📡 測試連線
-        </button>
-        <button onclick="clearGasUrl()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-sm font-semibold transition">
-          清除
-        </button>
-      </div>
+      <div id="settingsStatusMsg" class="hidden text-xs sm:text-sm font-semibold rounded-xl p-3"></div>
 
-      <div class="border-t border-slate-100 pt-4 space-y-2.5">
-        <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">題庫與紀錄同步</div>
-        <button onclick="syncFromGoogleSheet()" class="w-full py-2.5 px-4 rounded-xl bg-accent-light hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-sm font-bold transition flex items-center justify-between">
-          <span>🔄 從試算表同步最新全科題庫 (?action=sync)</span>
-          <span class="text-xs opacity-75">動態載入</span>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+        <button id="testConnectionBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition">
+          🔌 測試連線
         </button>
-        <button onclick="retryPendingQueue()" class="w-full py-2.5 px-4 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-sm font-bold transition flex items-center justify-between">
-          <span>☁️ 立即補傳本機待同步佇列</span>
-          <span id="modalPendingText" class="text-xs font-mono">0 筆</span>
-        </button>
-      </div>
-
-      <div class="border-t border-slate-100 pt-4 space-y-2">
-        <div id="resetConfirmBox" class="hidden bg-rose-50 border border-rose-200 rounded-xl p-3 space-y-2">
-          <p class="text-xs text-rose-800 font-bold">確定要重置本機快取與作答紀錄，還原為內建 9 科初始示範資料嗎？</p>
-          <div class="flex gap-2">
-            <button onclick="confirmResetCache()" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold">確定重置</button>
-            <button onclick="document.getElementById('resetConfirmBox').classList.add('hidden')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 text-xs font-semibold">取消</button>
-          </div>
+        <div class="flex items-center gap-2">
+          <button id="clearQueueBtn" type="button" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">
+            清空待同步佇列
+          </button>
+          <button id="saveSettingsBtn" type="button" class="px-4 py-2 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs sm:text-sm font-bold transition">
+            💾 儲存並同步
+          </button>
         </div>
-        <button onclick="document.getElementById('resetConfirmBox').classList.remove('hidden')" class="w-full py-2 rounded-xl text-rose-600 hover:bg-rose-50 text-xs font-bold transition">
-          🔄 重置本機快取
-        </button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 輕量 Toast 通知 ==================== -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-800 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg no-print"></div>
+  <!-- Toast 提示訊息 -->
+  <div id="toastBox" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-lg transition no-print max-w-[90vw] text-center"></div>
 
-  <!-- ==================== 核心邏輯 (JavaScript) ==================== -->
   <script>
-    // =========================================================================
-    // 1. 全科考科群組定義與常數
-    // =========================================================================
-    const GAS_URL_KEY = 'exam116_gas_url';
-    const STATE_KEY = 'exam116_state_v2';
-    const QUEUE_KEY = 'exam116_pending_queue_v2';
+    (function () {
+      'use strict';
 
-    const ERROR_REASONS = ['知識盲點', '觀念混淆', '選項盲猜', '情境卡關', '提取失敗'];
-    const GROUPS = ['全部科目', '教育專業', '國語文', '英語專業'];
+      // =========================================================================
+      // 1. 常數與全科架構定義
+      // =========================================================================
+      const GAS_URL_KEY = 'exam116_gas_url';
+      const STATE_KEY = 'exam116_state_v21';
+      const QUEUE_KEY = 'exam116_pending_queue_v21';
 
-    const SUBJECT_GROUP_MAP = {
-      '教育行政': '教育專業',
-      '輔導': '教育專業',
-      '教育心理學': '教育專業',
-      '課程與教學': '教育專業',
-      '教哲與教社': '教育專業',
-      '國語文': '國語文',
-      '英語教學法': '英語專業',
-      '高頻單字': '英語專業',
-      '英語文法與閱讀': '英語專業'
-    };
+      const GROUPS = ['全部科目', '教育專業', '國語文', '英語專業'];
+      const GROUP_MAP = {
+        '教育行政': '教育專業',
+        '輔導': '教育專業',
+        '教育心理學': '教育專業',
+        '課程與教學': '教育專業',
+        '教哲與教社': '教育專業',
+        '國語文': '國語文',
+        '英語教學法': '英語專業',
+        '高頻單字': '英語專業',
+        '英語文法與閱讀': '英語專業'
+      };
+      const DEFAULT_SUBJECTS = Object.keys(GROUP_MAP);
+      const ERROR_REASONS = ['觀念混淆', '知識盲點', '情境卡關', '審題粗心', '提取失敗'];
 
-    const DEFAULT_SUBJECTS = [
-      '教育行政', '輔導', '教育心理學', '課程與教學', '教哲與教社',
-      '國語文', '英語教學法', '高頻單字', '英語文法與閱讀'
-    ];
+      // =========================================================================
+      // 2. 內建示範題庫（32 張全科概念卡 + 14 題全科選擇題）
+      // =========================================================================
+      const DEFAULT_CARDS = [
+        // 教育行政 (4)
+        { id: 'EA-01', subject: '教育行政', category: '行政理論', front: '科學管理時期（Taylor）與行政歷程學派（Fayol）的核心差異？', back: 'Taylor 著重基層「動作時間研究與標準化效率」；Fayol 提出五大管理職能（計畫、組織、指揮、協調、控制，POCCC）與 14 項管理原則。', hint: 'Taylor 看基層效率；Fayol 看高層管理職能 POCCC。', note: '中區教育行政高頻比較題。', status: '🔴 紅燈', errorReason: '觀念混淆', reviewCount: 1, lastReview: '2026-12-03' },
+        { id: 'EA-02', subject: '教育行政', category: '領導理論', front: '轉型領導（Transformational Leadership）的 4I 要素為何？', back: '1. 理想化影響（Idealized Influence）2. 激勵鼓舞（Inspirational Motivation）3. 智能激發（Intellectual Stimulation）4. 個別關懷（Individualized Consideration）。', hint: '4I：典範、願景、思考、關懷。', note: 'Bass 提出，常與交易領導對比。', status: '🟡 黃燈', errorReason: '', reviewCount: 1, lastReview: '2026-12-03' },
+        { id: 'EA-03', subject: '教育行政', category: '決定模式', front: '垃圾桶決定模式（Garbage Can Model）的四大流向與適用組織？', back: '四大流向：問題流、解決方案流、參與者流、選擇機會流。適用於目標模糊、技術不明確、參與者流動率高的「組織化無政府狀態」（如學校）。', hint: 'Cohen, March & Olsen 提出；學校即典型鬆散結合系統。', note: '常與滿意模式、漸進模式混考。', status: '🟢 綠燈', errorReason: '', reviewCount: 2, lastReview: '2026-12-03' },
+        { id: 'EA-04', subject: '教育行政', category: '教育法規', front: '國民教育法規定：國民小學每班學生人數與校長任期原則？', back: '校長任期一任 4 年，在同一學校得連任一次（最多 8 年）；國小班級編制原則依教育部規定每班約 29 人（各縣市可依少子化調降）。', hint: '校長任期「4＋4」原則。', note: '112 年國教法全文修正重點。', status: '🟡 黃燈', errorReason: '', reviewCount: 1, lastReview: '2026-12-03' },
 
-    // =========================================================================
-    // 2. 內建完整 9 科初始概念卡（29 張）與全科選擇題庫（15 題）
-    // =========================================================================
-    const DEFAULT_CARDS = [
-      // 教育行政 (EA-01 ~ EA-04)
-      { id: 'EA-01', subject: '教育行政', category: '領導理論', front: '轉型領導 vs. 互易領導的核心差異？', back: '轉型領導強調「願景激勵、個別關懷、智力激發、魅力影響」，激發內在動機；互易領導以「條件獎賞、例外管理」為主，屬於外在酬賞交換。', hint: '轉型＝願景與關懷；互易＝獎懲交換。', note: '中區聯盟高頻考點。', status: '🔴 紅燈', errorReason: '觀念混淆', reviewCount: 1, lastReview: '2026-12-03' },
-      { id: 'EA-02', subject: '教育行政', category: '決定模式', front: '賽蒙（Simon）「滿意決定模式」與「行政人」假設？', back: '人類受限於資訊與認知（有限理性），無法做出經濟人的「最佳決定」，行政人只求找到「夠好、滿意（Satisficing）」的方案。', hint: '賽蒙＝行政人＝有限理性＝滿意決定。', note: '常與林布隆漸進模式、垃圾桶模式比較。', status: '🔴 紅燈', errorReason: '知識盲點', reviewCount: 1, lastReview: '2026-12-03' },
-      { id: 'EA-03', subject: '教育行政', category: '激勵理論', front: '赫茲伯格（Herzberg）雙因子理論：保健因子 vs. 激勵因子', back: '保健因子（薪資、環境、人際）僅能消除不滿；激勵因子（成就、賞識、責任、成長）才能真正帶來工作滿意與動機。', hint: '加薪屬於保健因子，成就感屬於激勵因子。', note: '區分外在環境與內在成長。', status: '🟡 黃燈', errorReason: '', reviewCount: 1, lastReview: '2026-12-03' },
-      { id: 'EA-04', subject: '教育行政', category: '教育法規', front: '疑似校園性別事件、兒虐與霸凌之法定通報時限？', back: '學校人員知悉疑似性平、家暴兒虐或重大霸凌事件，須於「24 小時內」完成法定通報，絕不可私下和解。', hint: '紅線數字：24 小時內通報。', note: '延遲通報將受行政懲處。', status: '🟢 綠燈', errorReason: '', reviewCount: 2, lastReview: '2026-12-03' },
+        // 輔導 (4)
+        { id: 'GC-01', subject: '輔導', category: '諮商學派', front: '焦點解決短期諮商（SFBT）三大核心問句？', back: '1. 奇蹟問句（Miracle Question）2. 例外問句（Exception Question）3. 評量問句（Scaling Question，1-10分）。', hint: '不追究問題成因，專注於「成功例外」與「一小步改變」。', note: '看到 1 到 10 分或奇蹟即秒選 SFBT。', status: '🟢 綠燈', errorReason: '', reviewCount: 2, lastReview: '2026-12-03' },
+        { id: 'GC-02', subject: '輔導', category: '三級輔導', front: '學生輔導法：發展性、介入性、處遇性輔導的負責對象？', back: '發展性（一級）：全體教師（含導師）；介入性（二級）：專任輔導教師為主，結合導師與行政；處遇性（三級）：專業輔導人員（心理師、社工師）跨專業合作。', hint: '一級全校預防、二級篩檢晤談、三級心理師社工師。', note: '導師切忌越界做深度心理治療。', status: '🔴 紅燈', errorReason: '情境卡關', reviewCount: 2, lastReview: '2026-12-03' },
+        { id: 'GC-03', subject: '輔導', category: '法定通報', front: '兒少保護與性平事件的法定通報時限？', back: '知悉疑似兒少虐待、疏忽、家暴或校園性別事件時，皆須於「24 小時內」進行法定責任通報（關懷e起來／校安通報）。', hint: '知悉即通報，不可私下調查延誤，一律 24 小時內。', note: '輔導與法規必考紅線。', status: '🟢 綠燈', errorReason: '', reviewCount: 3, lastReview: '2026-12-03' },
+        { id: 'GC-04', subject: '輔導', category: '諮商學派', front: '阿德勒學派（個體心理學）的核心概念與常用技術？', back: '核心：自卑與超越、社會興趣、出生序、生活風格。技術：鼓勵（Encouragement）、自然與邏輯後果、好像技術（Acting as if）。', hint: '看到「出生序、社會興趣、鼓勵」秒選阿德勒。', note: '區分「稱讚（看結果）」與「鼓勵（看努力）」。', status: '🟡 黃燈', errorReason: '', reviewCount: 1, lastReview: '2026-12-03' },
 
-      // 輔導 (GC-01 ~ GC-04)
-      { id: 'GC-01', subject: '輔導', category: '諮商學派', front: '焦點解決短期治療（SFBT）四大核心問句？', back: '1. 奇蹟問句 2. 例外問句（過去問題沒發生的成功經驗） 3. 評量問句（1–10 分） 4. 因應問句。不追問成因，聚焦優勢。', hint: '觸發詞：奇蹟、例外、1–10 分。', note: '情境題最常考例外問句。', status: '🔴 紅燈', errorReason: '情境卡關', reviewCount: 2, lastReview: '2026-12-03' },
-      { id: 'GC-02', subject: '輔導', category: '諮商學派', front: '阿德勒學派：「鼓勵」與「讚美」的關鍵差別？', back: '「鼓勵」肯定努力、過程與具體進步，培養內在勇氣；「讚美」聚焦結果、分數、天賦聰明或比較，易讓學生依賴外在評價。', hint: '鼓勵看過程與努力；讚美看結果與天賦。', note: '國小輔導實務必考。', status: '🔴 紅燈', errorReason: '觀念混淆', reviewCount: 2, lastReview: '2026-12-03' },
-      { id: 'GC-03', subject: '輔導', category: '諮商學派', front: '現實治療（Glasser）WDEP 架構與核心原則？', back: 'W（想要）、D（正在做）、E（自我評估行為是否有幫助）、P（計畫）。強調選擇理論、為選擇負責、不責備、不接受藉口。', hint: '問「你這樣做對你想要的目標有幫助嗎？」＝ E 評估。', note: '班級衝突處理常考。', status: '🟢 綠燈', errorReason: '', reviewCount: 2, lastReview: '2026-12-03' },
-      { id: 'GC-04', subject: '輔導', category: '三級輔導', front: '《學生輔導法》三級輔導分工與導師角色界線？', back: '初級發展性（全體教師）、二級介入性（專輔教師）、三級處遇性（心理師／社工師）。導師負責傾聽、記錄、轉介，不可越權做心理治療或醫療診斷。', hint: '看到導師「親自治療／建議停藥」選項直接刪除。', note: '保密原則遇自傷／兒虐須例外通報。', status: '🟡 黃燈', errorReason: '', reviewCount: 1, lastReview: '2026-12-03' },
+        // 教育心理學 (3)
+        { id: 'EP-01', subject: '教育心理學', category: '發展理論', front: 'Vygotsky 近側發展區（ZPD）與鷹架作用（Scaffolding）？', back: 'ZPD 指「學生獨立表現水準」與「經成人或較有能力同儕協助後可達水準」之間的差距；鷹架作用則是隨學生能力提升而「逐步撤除協助」。', hint: '強調社會互動與語言在認知發展中的核心角色。', note: '常與 Piaget 認知基模對比。', status: '🟢 綠燈', errorReason: '', reviewCount: 2, lastReview: '2026-12-03' },
+        { id: 'EP-02', subject: '教育心理學', category: '動機理論', front: 'Weiner 歸因理論的三個向度與最理想的失敗歸因？', back: '三向度：內在／外在、穩定／不穩定、可控／不可控。失敗時引導學生歸因於「努力不足（內在、不穩定、可控）」最能維持後續學習動機。', hint: '努力＝內在、不穩定、可控。', note: '若歸因於「能力不足（內在、穩定、不可控）」易產生習得無助感。', status: '🔴 紅燈', errorReason: '觀念混淆', reviewCount: 1, lastReview: '2026-12-03' },
+        { id: 'EP-03', subject: '教育心理學', category: '學習理論', front: '負增強（Negative Reinforcement）與懲罰（Punishment）的區別？', back: '負增強是「移除厭惡刺激」以「增加」好行為（如表現好免寫一項作業）；懲罰是給予厭惡刺激或移除喜愛刺激以「減少」壞行為。', hint: '增強＝行為增加；懲罰＝行為減少。', note: '教心第一名陷阱題。', status: '🟡 黃燈', errorReason: '', reviewCount: 2, lastReview: '2026-12-03' },
 
-      // 教育心理學 (EP-01 ~ EP-03)
-      { id: 'EP-01', subject: '教育心理學', category: '認知發展', front: '皮亞傑（Piaget）具體運思期（7–11 歲）的核心認知特徵？', back: '具備「守恆（保留）概念」、去集中化、可逆性思維與序列化能力，但仍需仰賴具體事物思考，尚未發展出抽象假設演繹推理。', hint: '國小階段核心＝具體運思期（守恆、可逆、去自我中心）。', note: '常與前運思期（2–7 歲）自我中心對比。', status: '🟡 黃燈', errorReason: '', reviewCount: 1, lastReview: '2026-12-03' },
-      { id: 'EP-02', subject: '教育心理學', category: '社會文化理論', front: '維高斯基（Vygotsky）近側發展區（ZPD）與鷹架作用（Scaffolding）？', back: 'ZPD 指「學生獨立表現」與「經成人或同儕協助後可達成表現」之間的差距；鷹架是提供暫時性支持，隨能力提升逐步撤除（Fading）。', hint: 'ZPD＝潛在發展空間；鷹架＝適時協助並逐步撤除。', note: '亦為英語教學法高頻跨科考點。', status: '🟢 綠燈', errorReason: '', reviewCount: 2, lastReview: '2026-12-03' },
-      { id: 'EP-03', subject: '教育心理學', category: '動機理論', front: '韋納（Weiner）歸因理論的三個向度與最有利學習的歸因？', back: '三向度：控制點（內／外）、穩定性（穩／不穩）、可控性（可控／不可控）。失敗時引導學生歸因於「內部、不穩定、可控的努力不足」最能維持動機。', hint: '最健康歸因＝努力（內在、不穩定、可控）。', note: '避免歸因於「能力不足」（內在、穩定、不可控）導致習得無助。', status: '🔴 紅燈', errorReason: '提取失敗', reviewCount: 1, lastReview: '2026-12-03' },
+        // 課程與教學 (3)
+        { id: 'CI-01', subject: '課程與教學', category: '課程設計', front: 'UbD（重理解的課程設計）逆向設計三階段順序？', back: '階段一：確認預期學習結果（目標）→ 階段二：決定可接受的評量證據（評量）→ 階段三：規劃學習經驗與教學活動（教學）。', hint: '先定目標，再想「怎麼評量」，最後才設計活動。', note: 'Wiggins & McTighe 提出。', status: '🟡 黃燈', errorReason: '', reviewCount: 1, lastReview: '2026-12-03' },
+        { id: 'CI-02', subject: '課程與教學', category: '108 課綱', front: '108 課綱核心素養「三面九項」的三大面向？', back: '1. 自主行動（身心素質、系統思考、規劃執行）2. 溝通互動（符號運用、科技資訊、藝術涵養）3. 社會參與（道德實踐、人際關係、多元文化）。', hint: '自發、互動、共好 → 自主行動、溝通互動、社會參與。', note: '英語文與國語文皆緊扣「符號運用與溝通表達」。', status: '🟢 綠燈', errorReason: '', reviewCount: 2, lastReview: '2026-12-03' },
+        { id: 'CI-03', subject: '課程與教學', category: '差異化教學', front: 'Tomlinson 差異化教學的四個可調整向度？', back: '1. 內容（Content）2. 歷程（Process）3. 成果（Product）4. 學習環境（Learning Environment）；依學生的準備度、興趣與學習風格調整。', hint: '內、歷、成、環。', note: '雙語與英語課堂實務常考。', status: '🔴 紅燈', errorReason: '提取失敗', reviewCount: 1, lastReview: '2026-12-03' },
 
-      // 課程與教學 (CI-01 ~ CI-03)
-      { id: 'CI-01', subject: '課程與教學', category: '108 課綱', front: '108 課綱核心素養「三面九項」的三大面向為何？', back: '三大面向為：自主行動（A）、溝通互動（B）、社會參與（C），以「終身學習者」為核心願景。', hint: '口訣：自（A）、溝（B）、社（C）。', note: '部定課程重基礎，校訂課程（彈性學習）重特色。', status: '🟢 綠燈', errorReason: '', reviewCount: 2, lastReview: '2026-12-03' },
-      { id: 'CI-02', subject: '課程與教學', category: '素養評量', front: '形成性評量（Formative）vs. 總結性評量（Summative）？', back: '形成性評量在「教學進行中」實施，目的是診斷學習困難並即時調整教學（Assessment FOR learning）；總結性評量在「單元結束後」實施，用於評定成績（Assessment OF learning）。', hint: '形成性＝FOR learning（改進教學）；總結性＝OF learning（算成績）。', note: '另有促進學習的自我評量（Assessment AS learning）。', status: '🟡 黃燈', errorReason: '', reviewCount: 1, lastReview: '2026-12-03' },
-      { id: 'CI-03', subject: '課程與教學', category: '差異化教學', front: 'Tomlinson 差異化教學的四大調整向度？', back: '教師可依據學生的「準備度、興趣、學習風格」，在以下四個向度進行調整：1. 內容（Content）2. 歷程（Process）3. 產出（Product）4. 學習環境（Learning Environment）。', hint: '四向度：內容、歷程、產出、環境。', note: '國小現場雙語與混齡／異質班級常考。', status: '🔴 紅燈', errorReason: '知識盲點', reviewCount: 1, lastReview: '2026-12-03' },
+        // 教哲與教社 (3)
+        { id: 'PS-01', subject: '教哲與教社', category: '教育哲學', front: 'Peters 提出的教育三大規準？', back: '1. 合價值性（Worthwhileness）2. 合認知性（Cognitiveness）3. 合自願性（Voluntariness）。', hint: '價值、認知、自願；缺一即非真正的教育（如灌輸違反自願與認知）。', note: '教哲必考核心。', status: '🟢 綠燈', errorReason: '', reviewCount: 2, lastReview: '2026-12-03' },
+        { id: 'PS-02', subject: '教哲與教社', category: '教育社會學', front: 'Bourdieu 文化資本（Cultural Capital）的三種形式？', back: '1. 身體化（內化氣質、語言習慣）2. 客觀化（書籍、藝術品、樂器）3. 制度化（學歷、文憑、證照）。', hint: '身、客、制；說明學校如何透過階級再製造成不平等。', note: '常與 Bernstein 精密型／限制型語言符碼並考。', status: '🔴 紅燈', errorReason: '觀念混淆', reviewCount: 1, lastReview: '2026-12-03' },
+        { id: 'PS-03', subject: '教哲與教社', category: '教育哲學', front: '存在主義（Existentialism）的教育主張？', back: '「存在先於本質」，強調人的自由選擇與自我負責，重視情意與人文藝術教育，反對將學生工具化或標準化。', hint: '關鍵詞：自由選擇、主體性、自我負責。', note: '代表人物：Sartre、Buber（我與汝 I-Thou）。', status: '🟡 黃燈', errorReason: '', reviewCount: 1, lastReview: '2026-12-03' },
 
-      // 教哲與教社 (PS-01 ~ PS-03)
-      { id: 'PS-01', subject: '教哲與教社', category: '教育哲學', front: '杜威（Dewey）實驗主義／進步主義的核心教育主張？', back: '主張「教育即生活、教育即生長、教育即經驗的重組與改造」，強調「做中學（Learning by doing）」與以兒童為中心的問題解決歷程。', hint: '杜威＝做中學、經驗改造、兒童中心。', note: '與精粹主義、永恆主義（教師／經典中心）相對。', status: '🟢 綠燈', errorReason: '', reviewCount: 2, lastReview: '2026-12-03' },
-      { id: 'PS-02', subject: '教哲與教社', category: '教育社會學', front: '布迪厄（Bourdieu）「文化資本」與「社會再製」的概念？', back: '文化資本包含身體化（氣質語文）、客體化（藏書藝術品）、制度化（學歷）。學校偏愛中上階級文化，導致優勢階級透過教育系統複製其社會地位（再製）。', hint: '布迪厄＝文化資本、慣習（Habitus）、場域、文化再製。', note: '教育社會學衝突論代表學者。', status: '🔴 紅燈', errorReason: '觀念混淆', reviewCount: 1, lastReview: '2026-12-03' },
-      { id: 'PS-03', subject: '教哲與教社', category: '教育社會學', front: '伯恩斯坦（Bernstein）「精密型符碼」vs.「限制型符碼」？', back: '中產階級常用語意明確、不受情境限制的「精密型符碼」（符合學校語言）；勞工階級常用依賴共同情境的「限制型符碼」，易在學校評量中處於劣勢。', hint: '伯恩斯坦＝語言符碼（精密 vs. 限制）。', note: '常與布迪厄文化資本一起入題。', status: '🟡 黃燈', errorReason: '', reviewCount: 1, lastReview: '2026-12-03' },
+        // 國語文 (5)
+        { id: 'CH-01', subject: '國語文', category: '修辭判讀', front: '「映襯」與「對偶」修辭的快速區分方式？', back: '映襯強調「意義上的相反或對比」（如：朱門酒肉臭，路有凍死骨）；對偶強調「字數相等、詞性相同、結構對稱」（不一定要意思相反）。', hint: '映襯看「反差對比」；對偶看「字數詞性工整」。', note: '中區聯盟國語文高頻題型。', status: '🟡 黃燈', errorReason: '', reviewCount: 1, lastReview: '2026-12-03' },
+        { id: 'CH-02', subject: '國語文', category: '字音字形', front: '高頻易錯字音：莘莘學子、戛然而止、未雨綢繆', back: '莘莘（ㄕㄣ ㄕㄣ）學子；戛（ㄐㄧㄚˊ）然而止；未雨綢繆（ㄔㄡˊ ㄇㄡˊ）。', hint: '莘讀ㄕㄣ非ㄒㄧㄣ；戛讀ㄐㄧㄚˊ；繆此處讀ㄇㄡˊ。', note: '教甄國語文必考經典字音。', status: '🔴 紅燈', errorReason: '提取失敗', reviewCount: 1, lastReview: '2026-12-03' },
+        { id: 'CH-03', subject: '國語文', category: '國學常識', front: '年齡代稱速記：志學、弱冠、而立、不惑、知命、耳順', back: '志學（15 歲）、弱冠（男 20 歲）、而立（30 歲）、不惑（40 歲）、知命（50 歲）、耳順（60 歲）；另有「及笄」指女子 15 歲。', hint: '出自《論語・為政》，每 10 歲一階。', note: '常與花甲（60）、古稀（70）混考。', status: '🟢 綠燈', errorReason: '', reviewCount: 2, lastReview: '2026-12-03' },
+        { id: 'CH-04', subject: '國語文', category: '文法構詞', front: '錯題強化：「作夢」vs.「倚靠」的構詞結構差異？', back: '「作夢」為動賓結構（作＝動詞、夢＝受詞）；「倚靠」為並列式同義複詞（倚與靠地位平行，皆表依靠）。', hint: '前動詞＋後受詞＝動賓；兩字同義平行＝並列。', note: '中區歷屆高頻考點。', status: '🔴 紅燈', errorReason: '觀念混淆', reviewCount: 1, lastReview: '2026-12-05' },
+        { id: 'CH-05', subject: '國語文', category: '文法構詞', front: '偏義複詞「代換法」檢驗與「出入／恩怨」語境陷阱？', back: '將兩字輪流代入原句，僅一字通順即為偏義複詞。如《鴻門宴》「備他盜之出入」偏指「入」；「不管有什麼恩怨都不該打人」偏指「怨」。', hint: '判讀偏義複詞絕對不能脫離整句語境！', note: '中區 112、113 年連續命題。', status: '🟡 黃燈', errorReason: '', reviewCount: 1, lastReview: '2026-12-05' },
 
-      // 國語文 (CH-01 ~ CH-03)
-      { id: 'CH-01', subject: '國語文', category: '修辭判讀', front: '「映襯」與「對偶」修辭的快速區分方式？', back: '映襯強調「意義上的相反或對比」（如：朱門酒肉臭，路有凍死骨）；對偶強調「字數相等、詞性相同、結構對稱」（不一定要意思相反）。', hint: '映襯看「反差對比」；對偶看「字數詞性工整」。', note: '中區聯盟國語文高頻題型。', status: '🟡 黃燈', errorReason: '', reviewCount: 1, lastReview: '2026-12-03' },
-      { id: 'CH-02', subject: '國語文', category: '字音字形', front: '高頻易錯字音：莘莘學子、戛然而止、未雨綢繆', back: '莘莘（ㄕㄣ ㄕㄣ）學子；戛（ㄐㄧㄚˊ）然而止；未雨綢繆（ㄔㄡˊ ㄇㄡˊ）。', hint: '莘讀ㄕㄣ非ㄒㄧㄣ；戛讀ㄐㄧㄚˊ；繆此處讀ㄇㄡˊ。', note: '教甄國語文必考經典字音。', status: '🔴 紅燈', errorReason: '提取失敗', reviewCount: 1, lastReview: '2026-12-03' },
-      { id: 'CH-03', subject: '國語文', category: '國學常識', front: '年齡代稱速記：志學、弱冠、而立、不惑、知命、耳順', back: '志學（15 歲）、弱冠（男 20 歲）、而立（30 歲）、不惑（40 歲）、知命（50 歲）、耳順（60 歲）；另有「及笄」指女子 15 歲。', hint: '出自《論語・為政》，每 10 歲一階。', note: '常與「花甲（60）」、「古稀（70）」混考。', status: '🟢 綠燈', errorReason: '', reviewCount: 2, lastReview: '2026-12-03' },
+        // 英語教學法 (5)
+        { id: 'ET-01', subject: '英語教學法', category: 'CLIL', front: 'CLIL 4Cs 架構與常見干擾選項？', back: '4Cs 為 Content（學科內容）、Communication（語言溝通）、Cognition（認知思維）、Culture（文化理解）。Creativity / Collaboration 皆非 4Cs。', hint: '知識、溝通、思考、文化。', note: '雙語教育必考。', status: '🟡 黃燈', errorReason: '', reviewCount: 2, lastReview: '2026-12-03' },
+        { id: 'ET-02', subject: '英語教學法', category: 'CLIL', front: 'CLIL 語言三面向：Language OF / FOR / THROUGH learning', back: 'OF：學科專有名詞（如 evaporation）；FOR：老師預先教導的討論鷹架句型（如 "I think... because..."）；THROUGH：學生探究時臨時湧現的新語言需求。', hint: 'OF＝學科本身；FOR＝預教互動工具；THROUGH＝探究臨時長出。', note: '測驗易混淆 FOR 與 THROUGH。', status: '🔴 紅燈', errorReason: '觀念混淆', reviewCount: 2, lastReview: '2026-12-03' },
+        { id: 'ET-03', subject: '英語教學法', category: 'TPR', front: 'TPR（全肢體反應）的情感過濾效果與教學限制？', back: '透過祈使句動作且尊重沉默期，能有效「降低」情感過濾與焦慮；但限制在於較難教授「抽象概念、複雜句型或高階辯論議題」。', hint: '優勢＝低焦慮；限制＝難教抽象概念。', note: 'James Asher 提出。', status: '🔴 紅燈', errorReason: '情境卡關', reviewCount: 2, lastReview: '2026-12-03' },
+        { id: 'ET-04', subject: '英語教學法', category: 'Phonics', front: 'Phonemic Awareness（音素覺識）vs. Phonics（自然發音）', back: 'Phonemic Awareness 純粹是「聽覺與口說」音素操作（閉眼也能做，不需文字）；Phonics 必須結合「視覺字母與聲音」的對應規則。', hint: '閉眼純聽說＝Phonemic Awareness；看字母拼讀＝Phonics。', note: '國小英語教甄必考。', status: '🟢 綠燈', errorReason: '', reviewCount: 2, lastReview: '2026-12-03' },
+        { id: 'ET-05', subject: '英語教學法', category: 'TBLT', front: 'TBLT（任務導向教學法）三階段與文法指導時機？', back: 'Pre-task → Task cycle → Post-task（Language focus）。文法指導放在最後的 Language focus 階段（先重語意溝通，後重形式）。', hint: '與 PPP（先形式後應用）剛好相反。', note: 'Willis 提出。', status: '🟢 綠燈', errorReason: '', reviewCount: 2, lastReview: '2026-12-03' },
 
-      // 英語教學法 (ET-01 ~ ET-05)
-      { id: 'ET-01', subject: '英語教學法', category: 'CLIL', front: 'CLIL 4Cs 架構與常見干擾選項？', back: '4Cs 為 Content（學科內容）、Communication（語言溝通）、Cognition（認知思維）、Culture（文化理解）。Creativity / Collaboration 皆非 4Cs。', hint: '知識、溝通、思考、文化。', note: '雙語教育必考。', status: '🟡 黃燈', errorReason: '', reviewCount: 2, lastReview: '2026-12-03' },
-      { id: 'ET-02', subject: '英語教學法', category: 'CLIL', front: 'CLIL 語言三面向：Language OF / FOR / THROUGH learning', back: 'OF：學科專有名詞（如 evaporation）；FOR：老師預先教導的討論鷹架句型（如 "I think... because..."）；THROUGH：學生探究時臨時湧現的新語言需求。', hint: 'OF＝學科本身；FOR＝預教互動工具；THROUGH＝探究臨時長出。', note: '先前測驗易混淆 FOR 與 THROUGH。', status: '🔴 紅燈', errorReason: '觀念混淆', reviewCount: 2, lastReview: '2026-12-03' },
-      { id: 'ET-03', subject: '英語教學法', category: 'TPR', front: 'TPR（全肢體反應）的情感過濾效果與教學限制？', back: '透過祈使句動作且尊重沉默期，能有效「降低」情感過濾與焦慮；但限制在於較難教授「抽象概念、複雜句型或高階辯論議題」。', hint: '優勢＝低焦慮；限制＝難教抽象概念。', note: 'James Asher 提出。', status: '🔴 紅燈', errorReason: '情境卡關', reviewCount: 2, lastReview: '2026-12-03' },
-      { id: 'ET-04', subject: '英語教學法', category: 'Phonics', front: 'Phonemic Awareness（音素覺識）vs. Phonics（自然發音）', back: 'Phonemic Awareness 純粹是「聽覺與口說」音素操作（閉眼也能做，不需文字）；Phonics 必須結合「視覺字母與聲音」的對應規則。', hint: '閉眼純聽說＝Phonemic Awareness；看字母拼讀＝Phonics。', note: '國小英語教甄必考。', status: '🟢 綠燈', errorReason: '', reviewCount: 2, lastReview: '2026-12-03' },
-      { id: 'ET-05', subject: '英語教學法', category: 'TBLT', front: 'TBLT（任務導向教學法）三階段與文法指導時機？', back: 'Pre-task → Task cycle → Post-task（Language focus）。文法指導放在最後的 Language focus 階段（先重語意溝通，後重形式）。', hint: '與 PPP（先形式後應用）剛好相反。', note: 'Willis 提出。', status: '🟢 綠燈', errorReason: '', reviewCount: 2, lastReview: '2026-12-03' },
+        // 高頻單字 (3)
+        { id: 'VO-01', subject: '高頻單字', category: '高頻字彙', front: 'ubiquitous (adj.)', back: '無所不在的、普遍存在的\n例句／搭配：Smartphones have become ubiquitous in modern classrooms.', hint: '字根 ubi（到處）+ quitous → 到處都是。', note: '教甄閱讀高頻字。', status: '🟡 黃燈', errorReason: '', reviewCount: 1, lastReview: '2026-12-03' },
+        { id: 'VO-02', subject: '高頻單字', category: '高頻字彙', front: 'mitigate (v.)', back: '減輕、緩和（傷害、風險或痛苦）\n例句／搭配：mitigate the negative impact of screen time', hint: 'miti（溫和，聯想 mild）+ gate → 使其溫和緩和。', note: '同義字：alleviate, ease。', status: '🔴 紅燈', errorReason: '提取失敗', reviewCount: 1, lastReview: '2026-12-03' },
+        { id: 'VO-03', subject: '高頻單字', category: '高頻字彙', front: 'pedagogy (n.)', back: '教學法、教育學\n例句／搭配：student-centered pedagogy（以學生為中心的教學法）', hint: 'ped（兒童）+ agog（引導）→ 引導兒童的學問。', note: '英語教甄筆試與複試高頻必背。', status: '🟢 綠燈', errorReason: '', reviewCount: 3, lastReview: '2026-12-03' },
 
-      // 高頻單字 (VO-01 ~ VO-03)
-      { id: 'VO-01', subject: '高頻單字', category: 'adj.', front: 'ubiquitous (adj.)', back: '無所不在的、隨處可見的。\n例句：Digital tools have become ubiquitous in elementary classrooms.', hint: '字根 ubi-（哪裡都）＝ everywhere。', note: '教育科技閱讀高頻字。', status: '🟡 黃燈', errorReason: '', reviewCount: 1, lastReview: '2026-12-03' },
-      { id: 'VO-02', subject: '高頻單字', category: 'v.', front: 'mitigate (v.)', back: '減輕、緩和、使不那麼嚴重。\n常見搭配：mitigate risks / mitigate the learning gap。', hint: '字根 mit-（溫和），同義詞 alleviate。', note: '反義詞為 exacerbate。', status: '🔴 紅燈', errorReason: '提取失敗', reviewCount: 1, lastReview: '2026-12-03' },
-      { id: 'VO-03', subject: '高頻單字', category: 'v.', front: 'exacerbate (v.)', back: '使惡化、使加劇。\n常見搭配：exacerbate tension / exacerbate inequality。', hint: '字根 acerb-（酸苦尖銳）＝ 讓傷口更痛＝惡化。', note: 'mitigate 的標準反義字。', status: '🔴 紅燈', errorReason: '提取失敗', reviewCount: 1, lastReview: '2026-12-03' },
+        // 英語文法與閱讀 (2)
+        { id: 'EG-01', subject: '英語文法與閱讀', category: '倒裝句', front: '否定副詞（Never, Seldom, Not only, Little）放句首時的倒裝規則？', back: '主詞與助動詞必須倒裝（類似疑問句結構），例如：Not only did she finish the task, but she also helped others.', hint: '否定詞放句首 → 助動詞／be 動詞立刻提前。', note: 'Only + 副詞片語／子句放句首也需倒裝。', status: '🔴 紅燈', errorReason: '審題粗心', reviewCount: 1, lastReview: '2026-12-03' },
+        { id: 'EG-02', subject: '英語文法與閱讀', category: '假設語氣', front: '與過去事實相反的假設語氣（Third Conditional）公式？', back: 'If + S + had + V-p.p., S + would / could / might + have + V-p.p.。若省略 If，則將 Had 移至句首倒裝。', hint: '過去相反用「had p.p. 配 would have p.p.」。', note: '常與混合假設語氣（過去影響現在）合考。', status: '🟡 黃燈', errorReason: '', reviewCount: 1, lastReview: '2026-12-03' }
+      ];
 
-      // 英語文法與閱讀 (EG-01 ~ EG-03)
-      { id: 'EG-01', subject: '英語文法與閱讀', category: '進階句型', front: '否定副詞置於句首的「倒裝句」規則（Not only / Never / Seldom）？', back: '當否定副詞（Not only, Never, Seldom, Hardly, Little）移至句首時，主要子句須採「助動詞／be 動詞＋主詞＋原形動詞」的疑問句語序。例：Not only did she pass the exam, but she also got the highest score.', hint: '否定副詞放句首 → 助動詞立刻往前拉！', note: 'Not until 子句置句首時，倒裝發生在「主要子句」。', status: '🔴 紅燈', errorReason: '觀念混淆', reviewCount: 1, lastReview: '2026-12-03' },
-      { id: 'EG-02', subject: '英語文法與閱讀', category: '假設語氣', front: '與過去事實相反的假設語氣（If 省略倒裝）句型？', back: '原句：If + S + had + V-pp, S + would/could/might + have + V-pp。\n省略 If 倒裝：Had + S + V-pp, S + would have V-pp。例：Had he studied harder, he would have passed.', hint: '與過去相反＝If 子句用 had p.p.，省 If 直接把 Had 拉到最前面。', note: '教甄克漏字與文法選擇常客。', status: '🟡 黃燈', errorReason: '', reviewCount: 1, lastReview: '2026-12-03' },
-      { id: 'EG-03', subject: '英語文法與閱讀', category: '分詞構句', front: '分詞構句（Participle Clause）主被動判斷關鍵？', back: '省略連接詞與相同主詞後，須檢查「主要子句的主詞」與分詞動詞的關係：主動用 V-ing，被動用 V-pp。例：Seen from the hill, the school looks beautiful.（學校是被看）', hint: '永遠回頭找「逗號後面的主要主詞」判斷主動或被動！', note: '避免懸垂修飾語（Dangling modifier）陷阱。', status: '🟡 黃燈', errorReason: '', reviewCount: 1, lastReview: '2026-12-03' }
-    ];
+      const DEFAULT_QUESTIONS = [
+        // 基礎概念題 (7)
+        { id: 'QB-01', subject: '國語文', mode: 'basic', level: '基礎題（概念選擇）', category: '文法構詞', question: '中文複合詞有多種構詞結構，請問下列哪一個詞語屬於「動賓（述賓）結構」？', options: ['倚靠', '作夢', '看破', '命薄'], answer: 'B', answerIndex: 1, explanation: '「作夢」前字「作」為動詞、後字「夢」為受詞，屬動賓結構。「倚靠」為並列式，「看破」為補充式，「命薄」為主謂式。', status: '🔴 紅燈', errorReason: '觀念混淆', reviewCount: 1, lastReview: '2026-12-05' },
+        { id: 'QB-02', subject: '國語文', mode: 'basic', level: '基礎題（概念選擇）', category: '字音字形', question: '下列成語「」中的字音，何者完全正確？', options: ['「莘」莘學子：ㄒㄧㄣ', '「戛」然而止：ㄐㄧㄚˊ', '未雨綢「繆」：ㄇㄧㄡˋ', '「瞠」目結舌：ㄊㄤˊ'], answer: 'B', answerIndex: 1, explanation: '戛（ㄐㄧㄚˊ）然而止正確。其餘更正：莘（ㄕㄣ）、綢繆（ㄇㄡˊ）、瞠（ㄔㄥ）。', status: '🟡 黃燈', errorReason: '', reviewCount: 1, lastReview: '2026-12-03' },
+        { id: 'QB-03', subject: '英語教學法', mode: 'basic', level: '基礎題（概念選擇）', category: 'CLIL', question: '下列何者「不屬於」Coyle 所提出之 CLIL 4Cs 架構要素？', options: ['Content', 'Cognition', 'Creativity', 'Culture'], answer: 'C', answerIndex: 2, explanation: 'CLIL 4Cs 為 Content、Communication、Cognition、Culture，不包含 Creativity。', status: '🟢 綠燈', errorReason: '', reviewCount: 2, lastReview: '2026-12-03' },
+        { id: 'QB-04', subject: '教育行政', mode: 'basic', level: '基礎題（概念選擇）', category: '行政理論', question: '提出計畫、組織、指揮、協調、控制（POCCC）五大行政歷程職能的學者為何？', options: ['Taylor', 'Fayol', 'Weber', 'Mayo'], answer: 'B', answerIndex: 1, explanation: 'Fayol（費堯）為行政歷程學派代表，提出 POCCC 五大管理職能。', status: '🟢 綠燈', errorReason: '', reviewCount: 1, lastReview: '2026-12-03' },
+        { id: 'QB-05', subject: '輔導', mode: 'basic', level: '基礎題（概念選擇）', category: '法定通報', question: '教師知悉學生疑似遭受家庭暴力或校園性別事件時，依法最遲應於多久內完成法定通報？', options: ['12 小時內', '24 小時內', '48 小時內', '72 小時內'], answer: 'B', answerIndex: 1, explanation: '依兒少權法與性別平等教育法規定，知悉後皆須於 24 小時內完成法定責任通報。', status: '🟢 綠燈', errorReason: '', reviewCount: 2, lastReview: '2026-12-03' },
+        { id: 'QB-06', subject: '教育心理學', mode: 'basic', level: '基礎題（概念選擇）', category: '動機理論', question: '依 Weiner 歸因理論，將考試失敗歸因於「努力不足」，屬於下列哪一種向度組合？', options: ['內在、穩定、不可控', '內在、不穩定、可控', '外在、不穩定、可控', '外在、穩定、不可控'], answer: 'B', answerIndex: 1, explanation: '努力是個人內部因素（內在）、下次可以改變（不穩定）且能自我掌控（可控），是最具激勵效果的歸因。', status: '🔴 紅燈', errorReason: '觀念混淆', reviewCount: 1, lastReview: '2026-12-03' },
+        { id: 'QB-07', subject: '英語文法與閱讀', mode: 'basic', level: '基礎題（概念選擇）', category: '倒裝句', question: 'Seldom _____ such an engaging bilingual lesson in an elementary school.', options: ['I have seen', 'have I seen', 'I saw', 'did I saw'], answer: 'B', answerIndex: 1, explanation: '否定副詞 Seldom 放句首須採部分倒裝（助動詞＋主詞），故選 have I seen。', status: '🔴 紅燈', errorReason: '審題粗心', reviewCount: 1, lastReview: '2026-12-03' },
 
-    const DEFAULT_QUESTIONS = [
-      // ==================== 基礎題（概念選擇）QB-01 ~ QB-08 ====================
-      {
-        id: 'QB-01', level: 'basic', subject: '教育行政', category: '領導理論',
-        question: '下列哪一項敘述最符合「轉型領導（Transformational Leadership）」的核心特徵，而非「互易領導」？',
-        options: [
-          'A. 依據成員績效給予獎金或休假等條件獎賞',
-          'B. 透過描繪共同願景、智力激發與個別關懷，提升成員高層次內在動機',
-          'C. 採取被動例外管理，僅在成員犯錯時介入懲處',
-          'D. 嚴格遵守科層體制法規與職權劃分以維持穩定'
-        ],
-        answerIndex: 1,
-        explanation: '轉型領導四大要素為：理想化影響、願景激勵、智力激發、個別關懷（B）。A、C 為互易領導；D 為韋伯科層體制。',
-        status: '🔴 紅燈', errorReason: '觀念混淆', reviewCount: 1, wrongCount: 1, lastReview: '2026-12-03'
-      },
-      {
-        id: 'QB-02', level: 'basic', subject: '教育心理學', category: '動機理論',
-        question: '依據韋納（Weiner）的歸因理論，當學生在英文測驗失利時，教師引導他將失敗歸因於下列哪一項，最能維持未來的學習動機？',
-        options: [
-          'A. 自己天生缺乏語言天賦（內部、穩定、不可控）',
-          'B. 這次考題出得太偏太難（外部、不穩定、不可控）',
-          'C. 考前複習時間與努力不足（內部、不穩定、可控）',
-          'D. 考試當天運氣不好（外部、不穩定、不可控）'
-        ],
-        answerIndex: 2,
-        explanation: '失敗時歸因於「努力不足（內部、不穩定、可控）」（C），會讓學生相信只要下次多努力就能改變結果，避免陷入習得無助。',
-        status: '🟡 黃燈', errorReason: '', reviewCount: 0, wrongCount: 0, lastReview: ''
-      },
-      {
-        id: 'QB-03', level: 'basic', subject: '課程與教學', category: '素養評量',
-        question: '教師在單元教學進行期間，透過學習單與課堂提問即時了解學生的迷思概念並調整教學步調，此一做法最符合下列哪一種評量？',
-        options: [
-          'A. 形成性評量（Assessment FOR learning）',
-          'B. 總結性評量（Assessment OF learning）',
-          'C. 安置性評量（Placement assessment）',
-          'D. 常模參照評量（Norm-referenced assessment）'
-        ],
-        answerIndex: 0,
-        explanation: '形成性評量（A）在教學歷程中進行，目的在於提供即時回饋、改進教學與促進學習（Assessment FOR learning）。',
-        status: '🟡 黃燈', errorReason: '', reviewCount: 0, wrongCount: 0, lastReview: ''
-      },
-      {
-        id: 'QB-04', level: 'basic', subject: '教哲與教社', category: '教育社會學',
-        question: '法國社會學家布迪厄（Bourdieu）指出，中上階級家庭透過語文習慣、藝文薰陶與學歷累積，使子女在學校體制中持續佔有優勢，此現象稱為下列何者？',
-        options: [
-          'A. 結構功能論與社會分工',
-          'B. 文化資本與社會再製',
-          'C. 符號互動論與標籤效應',
-          'D. 教育機會均等與社會流動'
-        ],
-        answerIndex: 1,
-        explanation: '布迪厄提出「文化資本（Cultural Capital）」概念，闡述學校往往偏重優勢階級的文化，進而造成「社會／文化再製（Reproduction）」（B）。',
-        status: '🔴 紅燈', errorReason: '觀念混淆', reviewCount: 1, wrongCount: 1, lastReview: '2026-12-03'
-      },
-      {
-        id: 'QB-05', level: 'basic', subject: '國語文', category: '字音字形',
-        question: '下列各組「 」內的字音，何者完全正確？',
-        options: [
-          'A. 「莘」莘學子：ㄒㄧㄣ／「戛」然而止：ㄍㄚˊ',
-          'B. 未雨綢「繆」：ㄇㄧㄡˋ／「莘」莘學子：ㄕㄣ',
-          'C. 「莘」莘學子：ㄕㄣ／「戛」然而止：ㄐㄧㄚˊ',
-          'D. 「戛」然而止：ㄐㄧㄚˊ／未雨綢「繆」：ㄇㄧㄠˊ'
-        ],
-        answerIndex: 2,
-        explanation: '正確讀音為：「莘（ㄕㄣ）」莘學子、「戛（ㄐㄧㄚˊ）」然而止、未雨綢「繆（ㄇㄡˊ）」，故選 C。',
-        status: '🔴 紅燈', errorReason: '提取失敗', reviewCount: 1, wrongCount: 1, lastReview: '2026-12-03'
-      },
-      {
-        id: 'QB-06', level: 'basic', subject: '英語教學法', category: 'CLIL',
-        question: 'Coyle 提出的 CLIL 4Cs 教學架構中，下列哪一項「不屬於」原定的 4Cs 要素？',
-        options: [
-          'A. Content（學科內容）',
-          'B. Communication（語言溝通）',
-          'C. Creativity（創造力）',
-          'D. Culture（文化理解）'
-        ],
-        answerIndex: 2,
-        explanation: 'CLIL 4Cs 為 Content、Communication、Cognition、Culture。Creativity（C）屬於 21 世紀學習能力，為常見誘答選項。',
-        status: '🟡 黃燈', errorReason: '', reviewCount: 0, wrongCount: 0, lastReview: ''
-      },
-      {
-        id: 'QB-07', level: 'basic', subject: '高頻單字', category: '進階字彙',
-        question: 'To ______ the learning gap between urban and rural schools, the government has provided additional bilingual teaching resources.',
-        options: [
-          'A. exacerbate',
-          'B. mitigate',
-          'C. provoke',
-          'D. fabricate'
-        ],
-        answerIndex: 1,
-        explanation: 'mitigate（B）意為「減輕、緩和」；exacerbate（A）為「使惡化」；provoke（C）挑釁；fabricate（D）捏造。',
-        status: '🔴 紅燈', errorReason: '提取失敗', reviewCount: 1, wrongCount: 1, lastReview: '2026-12-03'
-      },
-      {
-        id: 'QB-08', level: 'basic', subject: '英語文法與閱讀', category: '倒裝句',
-        question: 'Not only ______ the English speech contest, but she also inspired her classmates to practice speaking daily.',
-        options: [
-          'A. she won',
-          'B. did she win',
-          'C. she did win',
-          'D. won she'
-        ],
-        answerIndex: 1,
-        explanation: '否定副詞 Not only 置於句首時，該子句須採倒裝語序「助動詞＋主詞＋原形動詞」，故選 did she win（B）。',
-        status: '🟡 黃燈', errorReason: '', reviewCount: 0, wrongCount: 0, lastReview: ''
-      },
+        // 進階情境題 (7)
+        { id: 'QB-08', subject: '國語文', mode: 'advanced', level: '進階題（情境應用）', category: '文法構詞', question: '判讀偏義複詞必須回歸整句語境。下列文句「」內的詞語，何者屬於偏義複詞？', options: ['做事要考量輕重「緩急」', '如有妄行「出入」，立斬', '不管你們有什麼「恩怨」，都不應該動手打人', '一傾而天下用法皆為「輕重」'], answer: 'C', answerIndex: 2, explanation: '會動手打人是因為「怨恨」而非恩情，故此句「恩怨」偏指「怨」，為偏義複詞；其餘三項兩字語意皆同時存在，屬反義複詞。', status: '🟢 綠燈', errorReason: '', reviewCount: 1, lastReview: '2026-12-05' },
+        { id: 'QB-09', subject: '英語教學法', mode: 'advanced', level: '進階題（情境應用）', category: 'CLIL', question: '林老師在雙語自然課開始前，先在黑板提供句型 "I predict that... because..." 協助學生待會兒分組討論。這屬於 CLIL 語言三面向中的哪一種？', options: ['Language OF learning', 'Language FOR learning', 'Language THROUGH learning', 'Language ABOUT learning'], answer: 'B', answerIndex: 1, explanation: '老師預先教導、供學生進行課堂互動與討論使用的鷹架句型屬於 Language FOR learning。', status: '🔴 紅燈', errorReason: '觀念混淆', reviewCount: 2, lastReview: '2026-12-03' },
+        { id: 'QB-10', subject: '英語教學法', mode: 'advanced', level: '進階題（情境應用）', category: 'Phonics', question: '陳老師請一年級學生閉上眼睛，聽老師念 "cat"，然後說出把第一個音換成 /h/ 會變成什麼字。這項活動主要在訓練何種能力？', options: ['Phonics', 'Phonemic Awareness', 'Sight Word Recognition', 'Morphological Awareness'], answer: 'B', answerIndex: 1, explanation: '閉上眼睛純粹進行聽覺與口說的音素替換，不涉及文字字母，屬於 Phonemic Awareness（音素覺識）。', status: '🟢 綠燈', errorReason: '', reviewCount: 2, lastReview: '2026-12-03' },
+        { id: 'QB-11', subject: '輔導', mode: 'advanced', level: '進階題（情境應用）', category: '諮商學派', question: '小華因英語月考退步而沮喪，輔導老師問：「如果今晚睡覺時發生奇蹟，明天醒來你的英語學習困擾都解決了，你會先注意到什麼不一樣？」老師運用了哪一學派的技術？', options: ['理情行為治療（REBT）', '焦點解決短期諮商（SFBT）', '完形治療', '現實治療'], answer: 'B', answerIndex: 1, explanation: '「奇蹟問句（Miracle Question）」是焦點解決短期諮商（SFBT）最具代表性的技術。', status: '🟢 綠燈', errorReason: '', reviewCount: 2, lastReview: '2026-12-03' },
+        { id: 'QB-12', subject: '輔導', mode: 'advanced', level: '進階題（情境應用）', category: '三級輔導', question: '班上學生小明近期出現嚴重自傷意念，身為導師的王老師第一步最恰當的專業處置為何？', options: ['自行安排每週三次深度心理諮商並替學生保密', '立即確保學生安全並通報輔導室啟動二、三級輔導與家長聯繫', '請班長私下輪流盯梢即可，避免驚動行政', '要求學生寫下不自傷切結書後自行返家'], answer: 'B', answerIndex: 1, explanation: '涉及生命安全屬保密例外，導師應立即確保安全並通報輔導室啟動專業介入與家長聯繫，切忌獨自承擔或越界諮商。', status: '🔴 紅燈', errorReason: '情境卡關', reviewCount: 1, lastReview: '2026-12-03' },
+        { id: 'QB-13', subject: '課程與教學', mode: 'advanced', level: '進階題（情境應用）', category: '課程設計', question: '張老師依 UbD 逆向設計規劃「臺中美食雙語導覽」單元，在確立核心理解目標後，接下來應立即進行哪一步？', options: ['挑選有趣的英語暖身遊戲', '設計實作評量任務與評分規準（Rubric）', '印製單字學習單與簡報', '安排校外教學遊覽車'], answer: 'B', answerIndex: 1, explanation: 'UbD 逆向設計三階段依序為「預期結果 → 評量證據 → 學習活動」，確立目標後應先設計評量證據與規準。', status: '🟡 黃燈', errorReason: '', reviewCount: 1, lastReview: '2026-12-03' },
+        { id: 'QB-14', subject: '教育行政', mode: 'advanced', level: '進階題（情境應用）', category: '領導理論', question: '新任校長到校後，與教師共同描繪雙語學校願景，鼓勵老師跳脫舊框架嘗試創新教學，並個別關心新進教師的適應狀況。這位校長展現了何種領導風格？', options: ['交易領導', '轉型領導', '放任領導', '官僚領導'], answer: 'B', answerIndex: 1, explanation: '描繪願景（激勵鼓舞）、鼓勵創新（智能激發）、關心個別需求（個別關懷）皆為轉型領導 4I 核心特徵。', status: '🟡 黃燈', errorReason: '', reviewCount: 1, lastReview: '2026-12-03' }
+      ];
 
-      // ==================== 進階題（情境應用）QB-09 ~ QB-15 ====================
-      {
-        id: 'QB-09', level: 'advanced', subject: '教育行政', category: '領導實務',
-        question: '臺中市某國小校長推動雙語校訂課程時，打破由上而下指派模式，依據教師專長賦權，讓英語教師、自然教師與行政人員共組專業學習社群（PLC），輪流擔任召集人並共享決策權。此作為最符合哪種領導理論？',
-        options: [
-          'A. 科層體制領導（Bureaucratic Leadership）',
-          'B. 分散式領導（Distributed Leadership）',
-          'C. 放任式領導（Laissez-faire Leadership）',
-          'D. 互易式領導（Transactional Leadership）'
-        ],
-        answerIndex: 1,
-        explanation: '分散式領導（B）強調領導權不集中於單一校長，而是依據專業分散共享於教師社群（PLC）的互動實踐中。',
-        status: '🟡 黃燈', errorReason: '', reviewCount: 0, wrongCount: 0, lastReview: ''
-      },
-      {
-        id: 'QB-10', level: 'advanced', subject: '輔導', category: '法定通報與倫理',
-        question: '四年級生小華下課私下向英語科任老師哭訴，昨晚因單字考差遭父親以衣架打傷手臂致大片瘀青，並哀求老師「千萬不要告訴別人」。依輔導法規與倫理，科任老師最優先的處置為何？',
-        options: [
-          'A. 尊重保密原則，幫小華擦藥並答應絕不告訴任何人',
-          'B. 立即致電小華父親嚴厲指責其不當管教',
-          'C. 安撫情緒並溫和說明保護安全的保密界線，立即向學校反映並於 24 小時內完成法定通報',
-          'D. 等下週級任會議時再口頭轉告導師處理'
-        ],
-        answerIndex: 2,
-        explanation: '疑似兒虐家暴屬於「保密原則例外」與「24 小時內法定責任通報」紅線（C），不可答應絕對保密或拖延。',
-        status: '🟢 綠燈', errorReason: '', reviewCount: 1, wrongCount: 0, lastReview: '2026-12-03'
-      },
-      {
-        id: 'QB-11', level: 'advanced', subject: '輔導', category: '諮商學派對話',
-        question: '小宇在分組遊戲輸掉後大吼並推倒桌椅。導師等他冷靜後問：「你剛才說很想當組長、讓大家喜歡跟你一組；那你覺得推倒桌椅這個做法，對達成『讓大家喜歡你』有幫助嗎？」導師的對話最符合哪個學派？',
-        options: [
-          'A. 現實治療（Reality Therapy）WDEP 中的自我評估（Evaluation）',
-          'B. 焦點解決短期治療（SFBT）的奇蹟問句',
-          'C. 理情行為治療（REBT）的認知駁斥',
-          'D. 阿德勒學派的早期回憶分析'
-        ],
-        answerIndex: 0,
-        explanation: '現實治療（Glasser）透過 WDEP 引導學生自我「評估（E）」目前行為是否有助於達成想要的目標（W），強調為選擇負責（A）。',
-        status: '🟡 黃燈', errorReason: '', reviewCount: 0, wrongCount: 0, lastReview: ''
-      },
-      {
-        id: 'QB-12', level: 'advanced', subject: '課程與教學', category: '差異化教學',
-        question: '五年級英語課上，陳老師針對程度落後的學生提供「圖文句型提示卡」，程度中等的學生進行「兩人對話填空」，程度超前的學生則「自編短劇上台演出」，但全班都圍繞同一個單元主題學習。此設計主要體現差異化教學的哪一項調整？',
-        options: [
-          'A. 調整評量標準為常模參照',
-          'B. 依據學生準備度調整學習歷程（Process）與產出（Product）',
-          'C. 實施能力分班以減少教學負擔',
-          'D. 降低全班共同的學習目標'
-        ],
-        answerIndex: 1,
-        explanation: 'Tomlinson 差異化教學強調在不降低核心目標的前提下，依學生「準備度」調整學習歷程（鷹架支持）與產出形式（B）。',
-        status: '🟡 黃燈', errorReason: '', reviewCount: 0, wrongCount: 0, lastReview: ''
-      },
-      {
-        id: 'QB-13', level: 'advanced', subject: '英語教學法', category: 'CLIL 語言三面向',
-        question: 'In a bilingual science lesson on the water cycle, a teacher explicitly teaches sentence frames such as "I think... because..." and "Could you repeat that?" before group work so students can discuss smoothly. According to Coyle\'s CLIL Language Triptych, which category do these belong to?',
-        options: [
-          'A. Language of learning',
-          'B. Language for learning',
-          'C. Language through learning',
-          'D. Language beyond learning'
-        ],
-        answerIndex: 1,
-        explanation: '教師「事先明確教導」用來進行小組討論與互動的功能性鷹架句型，屬於 Language FOR learning（B）。',
-        status: '🔴 紅燈', errorReason: '觀念混淆', reviewCount: 1, wrongCount: 1, lastReview: '2026-12-03'
-      },
-      {
-        id: 'QB-14', level: 'advanced', subject: '英語教學法', category: 'TPR 教學限制',
-        question: 'Ms. Lin uses Total Physical Response (TPR) effectively with lower-grade beginners, but finds it hard to apply when guiding sixth graders to debate abstract topics like environmental ethics. Which limitation of TPR does this illustrate?',
-        options: [
-          'A. TPR increases learners\' affective filter through constant public speaking',
-          'B. TPR forbids listening comprehension before speaking',
-          'C. TPR is less effective for abstract concepts and complex syntax',
-          'D. TPR requires expensive digital equipment'
-        ],
-        answerIndex: 2,
-        explanation: 'TPR 擅長降低情感過濾與教授具體動作，但難以呈現「抽象概念與複雜語法結構」（C）。',
-        status: '🔴 紅燈', errorReason: '情境卡關', reviewCount: 1, wrongCount: 1, lastReview: '2026-12-03'
-      },
-      {
-        id: 'QB-15', level: 'advanced', subject: '英語文法與閱讀', category: '分詞構句',
-        question: '______ from the top of the mountain, the entire city of Taichung looks like a glowing sea of lights at night.',
-        options: [
-          'A. Seeing',
-          'B. Seen',
-          'C. To see',
-          'D. Having seen'
-        ],
-        answerIndex: 1,
-        explanation: '主要子句的主詞是 the entire city of Taichung，城市是「被從山頂看見」，表被動關係，故分詞構句須使用過去分詞 Seen（B）。',
-        status: '🟡 黃燈', errorReason: '', reviewCount: 0, wrongCount: 0, lastReview: ''
+      // =========================================================================
+      // 3. 應用程式狀態管理
+      // =========================================================================
+      let state = {
+        subjects: DEFAULT_SUBJECTS.slice(),
+        cards: [],
+        questions: []
+      };
+      let pendingQueue = [];
+
+      const ui = {
+        mode: 'flashcard', // 'flashcard' | 'basic' | 'advanced' | 'guide'
+        groupFilter: '全部科目',
+        subjectFilter: '全部',
+        categoryFilter: '全部',
+        statusFilter: '全部',
+        searchQuery: '',
+        isShuffled: false,
+        // Flashcard
+        fcPool: [],
+        fcIdx: 0,
+        fcFlipped: false,
+        fcHintOpen: false,
+        fcDirOpen: false,
+        // Quiz
+        qzPool: [],
+        qzIdx: 0,
+        qzAnswered: false,
+        qzCorrectCount: 0,
+        qzDirOpen: false,
+        // Guide
+        guideScope: 'red' // 'red' | 'red_yellow' | 'all'
+      };
+
+      // =========================================================================
+      // 4. 工具函式（安全轉義、日期、燈號標準化、剪貼簿與 Toast）
+      // =========================================================================
+      function getSubjectGroup(subject) {
+        return GROUP_MAP[subject] || '教育專業';
       }
-    ];
 
-    // =========================================================================
-    // 3. 狀態與持久化管理 (LocalStorage + Pending Queue)
-    // =========================================================================
-    let state = {
-      subjects: [...DEFAULT_SUBJECTS],
-      cards: [],
-      questions: []
-    };
+      function normalizeStatus(val) {
+        const s = String(val || '').trim().toLowerCase();
+        if (s.includes('紅') || s === 'red' || s === 'hard' || s === 'wrong') return '🔴 紅燈';
+        if (s.includes('綠') || s === 'green' || s === 'easy' || s === 'mastered') return '🟢 綠燈';
+        return '🟡 黃燈';
+      }
 
-    let pendingQueue = [];
+      function getStatusBadgeClass(status) {
+        const st = normalizeStatus(status);
+        if (st === '🔴 紅燈') return 'bg-rose-100 text-rose-700 border border-rose-200';
+        if (st === '🟢 綠燈') return 'bg-emerald-100 text-emerald-700 border border-emerald-200';
+        return 'bg-amber-100 text-amber-700 border border-amber-200';
+      }
 
-    let ui = {
-      mode: 'flashcard', // 'flashcard' | 'basic' | 'advanced' | 'guide'
-      groupFilter: '全部科目',
-      subjectFilter: '全部',
-      statusFilter: '全部',
-      // Flashcard
-      fcPool: [],
-      fcIdx: 0,
-      fcFlipped: false,
-      // Quiz
-      qzPool: [],
-      qzIdx: 0,
-      qzAnswered: false,
-      qzCorrectCount: 0,
-      qzRoundWrongs: [],
-      // Guide
-      guideScope: 'red', // 'red' | 'red_yellow' | 'wrong'
-      guideGroup: '全部科目'
-    };
+      function getTodayStr() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
+      }
 
-    function getTodayStr() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-    }
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toastBox');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.add('hidden');
+        }, 2800);
+      }
 
-    function normalizeStatus(val) {
-      const s = String(val || '').trim().toLowerCase();
-      if (s.includes('紅') || s === 'red') return '🔴 紅燈';
-      if (s.includes('綠') || s === 'green') return '🟢 綠燈';
-      return '🟡 黃燈';
-    }
-
-    function getStatusStyle(status) {
-      const st = normalizeStatus(status);
-      if (st === '🔴 紅燈') return { text: '🔴 紅燈', cls: 'bg-[#FEE2E2] text-[#DC2626]' };
-      if (st === '🟢 綠燈') return { text: '🟢 綠燈', cls: 'bg-[#DCFCE7] text-[#15803D]' };
-      return { text: '🟡 黃燈', cls: 'bg-[#FEF3C7] text-[#B45309]' };
-    }
-
-    function getSubjectGroup(subj) {
-      return SUBJECT_GROUP_MAP[subj] || '教育專業';
-    }
-
-    function loadStorage() {
-      try {
-        const raw = localStorage.getItem(STATE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          state.subjects = parsed.subjects?.length ? parsed.subjects : [...DEFAULT_SUBJECTS];
-          state.cards = parsed.cards?.length ? parsed.cards : structuredClone(DEFAULT_CARDS);
-          state.questions = parsed.questions?.length ? parsed.questions : structuredClone(DEFAULT_QUESTIONS);
+      function copyToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('✅ 已複製 Markdown 攻略至剪貼簿！');
+          }).catch(function () {
+            fallbackCopy(text);
+          });
         } else {
-          state.subjects = [...DEFAULT_SUBJECTS];
-          state.cards = structuredClone(DEFAULT_CARDS);
-          state.questions = structuredClone(DEFAULT_QUESTIONS);
+          fallbackCopy(text);
         }
-        const qRaw = localStorage.getItem(QUEUE_KEY);
-        pendingQueue = qRaw ? JSON.parse(qRaw) : [];
-      } catch (e) {
-        state.subjects = [...DEFAULT_SUBJECTS];
-        state.cards = structuredClone(DEFAULT_CARDS);
-        state.questions = structuredClone(DEFAULT_QUESTIONS);
-        pendingQueue = [];
-      }
-      saveStorage();
-    }
-
-    function saveStorage() {
-      try {
-        localStorage.setItem(STATE_KEY, JSON.stringify(state));
-        localStorage.setItem(QUEUE_KEY, JSON.stringify(pendingQueue));
-      } catch (e) {
-        console.error('本機儲存失敗', e);
-      }
-      renderKPI();
-      updateConnUI();
-    }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
-    }
-
-    // =========================================================================
-    // 4. KPI 儀表板與連線狀態 UI
-    // =========================================================================
-    function renderKPI() {
-      const all = [...state.cards, ...state.questions];
-      const totalAll = all.length;
-      const redTotal = all.filter(i => normalizeStatus(i.status) === '🔴 紅燈').length;
-      const greenTotal = all.filter(i => normalizeStatus(i.status) === '🟢 綠燈').length;
-      const mastery = totalAll > 0 ? Math.round((greenTotal / totalAll) * 100) : 0;
-
-      document.getElementById('kpiConcepts').textContent = state.cards.length;
-      document.getElementById('kpiQuestions').textContent = state.questions.length;
-      document.getElementById('kpiRedTotal').textContent = redTotal;
-      document.getElementById('kpiMasteryRate').textContent = `${mastery}%`;
-    }
-
-    function updateConnUI() {
-      const url = localStorage.getItem(GAS_URL_KEY) || '';
-      const badge = document.getElementById('connBadge');
-      const dot = document.getElementById('connDot');
-      const txt = document.getElementById('connText');
-
-      if (url) {
-        badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-accent-light text-emerald-700 border border-emerald-200';
-        dot.className = 'w-2 h-2 rounded-full bg-accent';
-        txt.textContent = '已連線 Google 試算表';
-      } else {
-        badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600';
-        dot.className = 'w-2 h-2 rounded-full bg-slate-400';
-        txt.textContent = '本機離線';
       }
 
-      const qBtn = document.getElementById('pendingQueueBtn');
-      const qNum = document.getElementById('pendingCountNum');
-      const mTxt = document.getElementById('modalPendingText');
-      if (pendingQueue.length > 0) {
-        qBtn.classList.remove('hidden');
-        qNum.textContent = pendingQueue.length;
-      } else {
-        qBtn.classList.add('hidden');
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('✅ 已複製 Markdown 攻略至剪貼簿！');
+        } catch (e) {
+          showToast('⚠️ 複製失敗，請改用列印功能');
+        }
+        document.body.removeChild(ta);
       }
-      if (mTxt) mTxt.textContent = `${pendingQueue.length} 筆`;
-    }
 
-    // =========================================================================
-    // 5. 三層動態篩選器與模式切換
-    // =========================================================================
-    function renderFilters() {
-      // 第一層：考科群組
-      const gWrap = document.getElementById('groupFilterWrap');
-      gWrap.innerHTML = '';
-      GROUPS.forEach(g => {
-        const btn = document.createElement('button');
-        const active = ui.groupFilter === g;
-        btn.className = `px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition shrink-0 ${
-          active ? 'bg-brand text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-        }`;
-        btn.textContent = g;
-        btn.onclick = () => {
-          ui.groupFilter = g;
+      // =========================================================================
+      // 5. 本機儲存與舊版網址相容讀取
+      // =========================================================================
+      function getSavedGasUrl() {
+        const keys = [GAS_URL_KEY, 'gas_web_app_url', 'taichung_116_gas_url', 'taichung116_gas_url', 'exam_gas_url'];
+        for (let i = 0; i < keys.length; i++) {
+          const val = localStorage.getItem(keys[i]);
+          if (val && val.trim()) {
+            if (keys[i] !== GAS_URL_KEY) {
+              localStorage.setItem(GAS_URL_KEY, val.trim());
+            }
+            return val.trim();
+          }
+        }
+        return '';
+      }
+
+      function loadStorage() {
+        try {
+          const raw = localStorage.getItem(STATE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            state.cards = Array.isArray(parsed.cards) && parsed.cards.length ? parsed.cards : DEFAULT_CARDS.slice();
+            state.questions = Array.isArray(parsed.questions) && parsed.questions.length ? parsed.questions : DEFAULT_QUESTIONS.slice();
+          } else {
+            state.cards = DEFAULT_CARDS.slice();
+            state.questions = DEFAULT_QUESTIONS.slice();
+          }
+          const qRaw = localStorage.getItem(QUEUE_KEY);
+          pendingQueue = qRaw ? JSON.parse(qRaw) : [];
+        } catch (e) {
+          state.cards = DEFAULT_CARDS.slice();
+          state.questions = DEFAULT_QUESTIONS.slice();
+          pendingQueue = [];
+        }
+        rebuildSubjectsList();
+        saveStorage();
+      }
+
+      function saveStorage() {
+        try {
+          localStorage.setItem(STATE_KEY, JSON.stringify({ cards: state.cards, questions: state.questions }));
+          localStorage.setItem(QUEUE_KEY, JSON.stringify(pendingQueue));
+        } catch (e) {
+          // 忽略私密瀏覽限制
+        }
+        updatePendingBadge();
+        updateKpis();
+      }
+
+      function rebuildSubjectsList() {
+        const set = new Set(DEFAULT_SUBJECTS);
+        state.cards.forEach(function (c) { if (c.subject) set.add(c.subject); });
+        state.questions.forEach(function (q) { if (q.subject) set.add(q.subject); });
+        state.subjects = Array.from(set);
+      }
+
+      function updatePendingBadge() {
+        const btn = document.getElementById('pendingSyncBtn');
+        const cnt = document.getElementById('pendingSyncCount');
+        if (!btn || !cnt) return;
+        if (pendingQueue.length > 0) {
+          btn.classList.remove('hidden');
+          cnt.textContent = String(pendingQueue.length);
+        } else {
+          btn.classList.add('hidden');
+        }
+      }
+
+      function updateKpis() {
+        const allItems = state.cards.concat(state.questions);
+        let red = 0, yellow = 0, green = 0;
+        allItems.forEach(function (item) {
+          const st = normalizeStatus(item.status);
+          if (st === '🔴 紅燈') red++;
+          else if (st === '🟢 綠燈') green++;
+          else yellow++;
+        });
+        const total = allItems.length;
+        const mastery = total > 0 ? Math.round((green / total) * 100) : 0;
+
+        document.getElementById('kpiCards').textContent = String(state.cards.length);
+        document.getElementById('kpiQuestions').textContent = String(state.questions.length);
+        document.getElementById('kpiRed').textContent = String(red);
+        document.getElementById('kpiYellow').textContent = String(yellow);
+        document.getElementById('kpiGreen').textContent = String(green);
+        document.getElementById('kpiMastery').textContent = mastery + '%';
+      }
+
+      // =========================================================================
+      // 6. 四層篩選器與搜尋邏輯
+      // =========================================================================
+      function getBaseItemsForCurrentMode() {
+        if (ui.mode === 'flashcard') return state.cards;
+        if (ui.mode === 'basic' || ui.mode === 'advanced') {
+          return state.questions.filter(function (q) { return q.mode === ui.mode; });
+        }
+        return state.cards;
+      }
+
+      function renderFilters() {
+        // 第一層：考科群組
+        const gWrap = document.getElementById('groupFilterWrap');
+        gWrap.innerHTML = '';
+        GROUPS.forEach(function (g) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const active = ui.groupFilter === g;
+          btn.className = 'px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition shrink-0 ' +
+            (active ? 'bg-brand text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200');
+          btn.textContent = g;
+          btn.addEventListener('click', function () {
+            ui.groupFilter = g;
+            ui.subjectFilter = '全部';
+            ui.categoryFilter = '全部';
+            renderFilters();
+            refreshCurrentView();
+          });
+          gWrap.appendChild(btn);
+        });
+
+        // 第二層：細分科目
+        const sWrap = document.getElementById('subjectFilterWrap');
+        sWrap.innerHTML = '';
+        const validSubjects = ui.groupFilter === '全部科目'
+          ? state.subjects
+          : state.subjects.filter(function (s) { return getSubjectGroup(s) === ui.groupFilter; });
+
+        const allSubBtn = document.createElement('button');
+        allSubBtn.type = 'button';
+        allSubBtn.className = 'px-3 py-1 rounded-full text-xs font-semibold transition shrink-0 ' +
+          (ui.subjectFilter === '全部' ? 'bg-slate-800 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200');
+        allSubBtn.textContent = '全選';
+        allSubBtn.addEventListener('click', function () {
           ui.subjectFilter = '全部';
+          ui.categoryFilter = '全部';
           renderFilters();
           refreshCurrentView();
-        };
-        gWrap.appendChild(btn);
-      });
+        });
+        sWrap.appendChild(allSubBtn);
 
-      // 第二層：細分科目（動態依群組過濾）
-      const sWrap = document.getElementById('subjectFilterWrap');
-      sWrap.innerHTML = '';
-      const validSubjects = ui.groupFilter === '全部科目'
-        ? state.subjects
-        : state.subjects.filter(s => getSubjectGroup(s) === ui.groupFilter);
+        validSubjects.forEach(function (s) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const active = ui.subjectFilter === s;
+          btn.className = 'px-3 py-1 rounded-full text-xs font-semibold transition shrink-0 ' +
+            (active ? 'bg-brand-light text-brand border border-brand/40' : 'bg-slate-50 text-slate-600 border border-slate-200/80 hover:bg-slate-100');
+          btn.textContent = s;
+          btn.addEventListener('click', function () {
+            ui.subjectFilter = s;
+            ui.categoryFilter = '全部';
+            renderFilters();
+            refreshCurrentView();
+          });
+          sWrap.appendChild(btn);
+        });
 
-      const allSubBtn = document.createElement('button');
-      allSubBtn.className = `px-3 py-1 rounded-full text-xs font-semibold transition shrink-0 ${
-        ui.subjectFilter === '全部' ? 'bg-slate-800 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-      }`;
-      allSubBtn.textContent = '全選';
-      allSubBtn.onclick = () => {
+        // 第三層：主題分類動態子篩選
+        const cWrap = document.getElementById('categoryFilterWrap');
+        cWrap.innerHTML = '';
+        const modeItems = getBaseItemsForCurrentMode().filter(function (item) {
+          if (ui.groupFilter !== '全部科目' && getSubjectGroup(item.subject) !== ui.groupFilter) return false;
+          if (ui.subjectFilter !== '全部' && item.subject !== ui.subjectFilter) return false;
+          return true;
+        });
+
+        const catMap = new Map();
+        modeItems.forEach(function (item) {
+          const cat = (item.category || '未分類').trim();
+          if (!catMap.has(cat)) catMap.set(cat, { total: 0, red: 0 });
+          const stat = catMap.get(cat);
+          stat.total += 1;
+          if (normalizeStatus(item.status) === '🔴 紅燈') stat.red += 1;
+        });
+
+        if (ui.categoryFilter !== '全部' && !catMap.has(ui.categoryFilter)) {
+          ui.categoryFilter = '全部';
+        }
+
+        const allCatBtn = document.createElement('button');
+        allCatBtn.type = 'button';
+        allCatBtn.className = 'px-3 py-1 rounded-full text-xs font-semibold transition shrink-0 ' +
+          (ui.categoryFilter === '全部' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200');
+        allCatBtn.textContent = '全部主題 (' + modeItems.length + ')';
+        allCatBtn.addEventListener('click', function () {
+          ui.categoryFilter = '全部';
+          renderFilters();
+          refreshCurrentView();
+        });
+        cWrap.appendChild(allCatBtn);
+
+        catMap.forEach(function (stat, cat) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const active = ui.categoryFilter === cat;
+          btn.className = 'px-3 py-1 rounded-full text-xs font-semibold transition shrink-0 flex items-center gap-1 ' +
+            (active ? 'bg-indigo-600 text-white shadow-xs' : 'bg-indigo-50/70 text-indigo-800 border border-indigo-200/70 hover:bg-indigo-100');
+
+          const labelSpan = document.createElement('span');
+          labelSpan.textContent = cat + ' (' + stat.total + ')';
+          btn.appendChild(labelSpan);
+
+          if (stat.red > 0) {
+            const redSpan = document.createElement('span');
+            redSpan.className = (active ? 'text-rose-200' : 'text-rose-600') + ' text-[10px] font-bold';
+            redSpan.textContent = '· 🔴' + stat.red;
+            btn.appendChild(redSpan);
+          }
+
+          btn.addEventListener('click', function () {
+            ui.categoryFilter = cat;
+            renderFilters();
+            refreshCurrentView();
+          });
+          cWrap.appendChild(btn);
+        });
+
+        // 第四層：熟練度篩選
+        const stWrap = document.getElementById('statusFilterWrap');
+        stWrap.innerHTML = '';
+        const statuses = [
+          { key: '全部', label: '全部燈號' },
+          { key: '🔴 紅燈', label: '🔴 紅燈' },
+          { key: '🟡 黃燈', label: '🟡 黃燈' },
+          { key: '🟢 綠燈', label: '🟢 綠燈' }
+        ];
+        statuses.forEach(function (st) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const active = ui.statusFilter === st.key;
+          btn.className = 'px-3 py-1 rounded-full text-xs font-semibold transition shrink-0 ' +
+            (active ? 'bg-slate-800 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200');
+          btn.textContent = st.label;
+          btn.addEventListener('click', function () {
+            ui.statusFilter = st.key;
+            renderFilters();
+            refreshCurrentView();
+          });
+          stWrap.appendChild(btn);
+        });
+
+        // 依序 / 隨機按鈕
+        const sBtn = document.getElementById('shuffleBtn');
+        if (ui.isShuffled) {
+          sBtn.textContent = '🔀 順序：隨機';
+          sBtn.className = 'px-3 py-1.5 rounded-xl bg-brand text-white text-xs sm:text-sm font-semibold transition shadow-xs';
+        } else {
+          sBtn.textContent = '📋 順序：依序';
+          sBtn.className = 'px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition';
+        }
+      }
+
+      function filterItems(items) {
+        const q = ui.searchQuery.trim().toLowerCase();
+        let res = items.filter(function (item) {
+          if (ui.groupFilter !== '全部科目' && getSubjectGroup(item.subject) !== ui.groupFilter) return false;
+          if (ui.subjectFilter !== '全部' && item.subject !== ui.subjectFilter) return false;
+          if (ui.categoryFilter !== '全部' && (item.category || '未分類').trim() !== ui.categoryFilter) return false;
+          if (ui.statusFilter !== '全部' && normalizeStatus(item.status) !== ui.statusFilter) return false;
+          if (q) {
+            const hay = [
+              item.id, item.subject, item.category, item.front, item.back,
+              item.hint, item.note, item.question, item.explanation
+            ].filter(Boolean).join(' ').toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        if (ui.isShuffled) {
+          res = res.slice();
+          for (let i = res.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = res[i];
+            res[i] = res[j];
+            res[j] = tmp;
+          }
+        }
+        return res;
+      }
+
+      function resetAllFilters() {
+        ui.groupFilter = '全部科目';
         ui.subjectFilter = '全部';
+        ui.categoryFilter = '全部';
+        ui.statusFilter = '全部';
+        ui.searchQuery = '';
+        const input = document.getElementById('searchInput');
+        if (input) input.value = '';
+        document.getElementById('clearSearchBtn').classList.add('hidden');
         renderFilters();
         refreshCurrentView();
-      };
-      sWrap.appendChild(allSubBtn);
-
-      validSubjects.forEach(s => {
-        const btn = document.createElement('button');
-        const active = ui.subjectFilter === s;
-        btn.className = `px-3 py-1 rounded-full text-xs font-semibold transition shrink-0 ${
-          active ? 'bg-brand-light text-brand border border-brand/40' : 'bg-slate-50 text-slate-600 border border-slate-200/70 hover:bg-slate-100'
-        }`;
-        btn.textContent = s;
-        btn.onclick = () => {
-          ui.subjectFilter = s;
-          renderFilters();
-          refreshCurrentView();
-        };
-        sWrap.appendChild(btn);
-      });
-
-      // 第三層：熟練度篩選
-      const stWrap = document.getElementById('statusFilterWrap');
-      stWrap.innerHTML = '';
-      const statuses = [
-        { key: '全部', label: '全部' },
-        { key: '🔴 紅燈', label: '🔴 只看紅燈' },
-        { key: '🟡 黃燈', label: '🟡 黃燈' },
-        { key: '🟢 綠燈', label: '🟢 綠燈' }
-      ];
-      statuses.forEach(st => {
-        const btn = document.createElement('button');
-        const active = ui.statusFilter === st.key;
-        btn.className = `px-3 py-1 rounded-full text-xs font-semibold transition shrink-0 ${
-          active ? 'bg-slate-800 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-        }`;
-        btn.textContent = st.label;
-        btn.onclick = () => {
-          ui.statusFilter = st.key;
-          renderFilters();
-          refreshCurrentView();
-        };
-        stWrap.appendChild(btn);
-      });
-    }
-
-    function filterItems(items) {
-      return items.filter(item => {
-        if (ui.groupFilter !== '全部科目' && getSubjectGroup(item.subject) !== ui.groupFilter) return false;
-        if (ui.subjectFilter !== '全部' && item.subject !== ui.subjectFilter) return false;
-        if (ui.statusFilter !== '全部' && normalizeStatus(item.status) !== ui.statusFilter) return false;
-        return true;
-      });
-    }
-
-    function resetAllFilters() {
-      ui.groupFilter = '全部科目';
-      ui.subjectFilter = '全部';
-      ui.statusFilter = '全部';
-      renderFilters();
-      refreshCurrentView();
-    }
-
-    function shuffleCurrentPool() {
-      if (ui.mode === 'flashcard') {
-        ui.fcPool = [...ui.fcPool].sort(() => Math.random() - 0.5);
-        ui.fcIdx = 0;
-        renderFlashcard();
-        showToast('🔀 已隨機洗牌概念學習卡');
-      } else if (ui.mode === 'basic' || ui.mode === 'advanced') {
-        ui.qzPool = [...ui.qzPool].sort(() => Math.random() - 0.5);
-        startQuizRound(ui.qzPool);
-        showToast('🔀 已隨機洗牌選擇題順序');
-      }
-    }
-
-    function switchMode(mode) {
-      ui.mode = mode;
-      document.querySelectorAll('.mode-tab').forEach(btn => {
-        const active = btn.dataset.mode === mode;
-        btn.className = `mode-tab shrink-0 px-4 py-2.5 text-sm font-bold rounded-t-xl border-b-2 transition ${
-          active
-            ? 'border-brand text-brand bg-brand-light/50'
-            : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-50'
-        }`;
-      });
-      document.getElementById('filterBar').classList.toggle('hidden', mode === 'guide');
-      document.getElementById('viewFlashcard').classList.toggle('hidden', mode !== 'flashcard');
-      document.getElementById('viewQuiz').classList.toggle('hidden', mode !== 'basic' && mode !== 'advanced');
-      document.getElementById('viewGuide').classList.toggle('hidden', mode !== 'guide');
-      refreshCurrentView();
-    }
-
-    function refreshCurrentView() {
-      if (ui.mode === 'flashcard') {
-        ui.fcPool = filterItems(state.cards);
-        ui.fcIdx = 0;
-        renderFlashcard();
-      } else if (ui.mode === 'basic' || ui.mode === 'advanced') {
-        const byLevel = state.questions.filter(q => q.level === ui.mode);
-        ui.qzPool = filterItems(byLevel);
-        startQuizRound(ui.qzPool);
-      } else if (ui.mode === 'guide') {
-        renderGuide();
-      }
-    }
-
-    // =========================================================================
-    // 6. 模式 1：概念學習（3D 翻面學習卡）
-    // =========================================================================
-    function renderFlashcard() {
-      const emptyEl = document.getElementById('fcEmptyState');
-      const wrapEl = document.getElementById('fcCardWrapper');
-      const actEl = document.getElementById('fcActionArea');
-      document.getElementById('fcErrorReasonBox').classList.add('hidden');
-      ui.fcFlipped = false;
-      document.getElementById('fcCardInner').classList.remove('is-flipped');
-
-      if (!ui.fcPool.length) {
-        emptyEl.classList.remove('hidden');
-        wrapEl.classList.add('hidden');
-        actEl.classList.add('hidden');
-        document.getElementById('fcCounter').textContent = '0 / 0 張';
-        document.getElementById('fcProgressBar').style.width = '0%';
-        return;
       }
 
-      emptyEl.classList.add('hidden');
-      wrapEl.classList.remove('hidden');
-      actEl.classList.remove('hidden');
-
-      if (ui.fcIdx >= ui.fcPool.length) ui.fcIdx = 0;
-      const card = ui.fcPool[ui.fcIdx];
-      const st = getStatusStyle(card.status);
-
-      document.getElementById('fcCounter').textContent = `第 ${ui.fcIdx + 1} / ${ui.fcPool.length} 張`;
-      document.getElementById('fcProgressBar').style.width = `${((ui.fcIdx + 1) / ui.fcPool.length) * 100}%`;
-
-      document.getElementById('fcIdFront').textContent = card.id;
-      document.getElementById('fcSubjectFront').textContent = card.subject;
-      document.getElementById('fcTopicFront').textContent = card.category || '';
-      document.getElementById('fcFrontText').textContent = card.front;
-      document.getElementById('fcFrontRevCount').textContent = card.reviewCount || 0;
-
-      const sFront = document.getElementById('fcStatusFront');
-      sFront.textContent = st.text;
-      sFront.className = `px-2.5 py-1 rounded-full text-xs font-bold ${st.cls}`;
-
-      document.getElementById('fcIdBack').textContent = card.id;
-      document.getElementById('fcBackText').textContent = card.back;
-      document.getElementById('fcHintText').textContent = card.hint || '無提示';
-      document.getElementById('fcNoteText').textContent = card.note || '無備註';
-      document.getElementById('fcBackRevCount').textContent = card.reviewCount || 0;
-      document.getElementById('fcLastReview').textContent = card.lastReview || '尚未複習';
-
-      const sBack = document.getElementById('fcStatusBack');
-      sBack.textContent = st.text;
-      sBack.className = `px-2.5 py-1 rounded-full text-xs font-bold ${st.cls}`;
-    }
-
-    function toggleFlip() {
-      if (!ui.fcPool.length) return;
-      ui.fcFlipped = !ui.fcFlipped;
-      document.getElementById('fcCardInner').classList.toggle('is-flipped', ui.fcFlipped);
-    }
-
-    function prevFlashcard() {
-      if (!ui.fcPool.length) return;
-      ui.fcIdx = (ui.fcIdx - 1 + ui.fcPool.length) % ui.fcPool.length;
-      renderFlashcard();
-    }
-
-    function nextFlashcard() {
-      if (!ui.fcPool.length) return;
-      ui.fcIdx = (ui.fcIdx + 1) % ui.fcPool.length;
-      renderFlashcard();
-    }
-
-    function rateFlashcard(newStatus) {
-      if (!ui.fcPool.length) return;
-      const card = ui.fcPool[ui.fcIdx];
-      card.status = newStatus;
-      card.reviewCount = (card.reviewCount || 0) + 1;
-      card.lastReview = getTodayStr();
-
-      if (newStatus === '🔴 紅燈') {
-        saveStorage();
-        enqueueAndSyncRecord({
-          id: card.id, subject: card.subject, mode: '概念學習',
-          front: card.front, status: card.status, errorReason: card.errorReason || '',
-          reviewCount: card.reviewCount, lastReview: card.lastReview
+      function switchMode(mode) {
+        ui.mode = mode;
+        document.querySelectorAll('.mode-tab').forEach(function (btn) {
+          const active = btn.getAttribute('data-mode') === mode;
+          btn.className = 'mode-tab shrink-0 px-4 py-2.5 text-sm font-bold rounded-t-xl border-b-2 transition ' +
+            (active ? 'border-brand text-brand bg-brand-light/50' : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-100/60');
         });
-        // 更新徽章並平滑展開錯因標籤
-        const st = getStatusStyle(card.status);
-        ['fcStatusFront', 'fcStatusBack'].forEach(elId => {
-          const el = document.getElementById(elId);
-          el.textContent = st.text;
-          el.className = `px-2.5 py-1 rounded-full text-xs font-bold ${st.cls}`;
-        });
-        showFlashcardErrorReasons(card);
-      } else {
-        if (newStatus === '🟢 綠燈') card.errorReason = '';
-        saveStorage();
-        enqueueAndSyncRecord({
-          id: card.id, subject: card.subject, mode: '概念學習',
-          front: card.front, status: card.status, errorReason: card.errorReason || '',
-          reviewCount: card.reviewCount, lastReview: card.lastReview
-        });
-        nextFlashcard();
-      }
-    }
-
-    function showFlashcardErrorReasons(card) {
-      const box = document.getElementById('fcErrorReasonBox');
-      const wrap = document.getElementById('fcErrorReasonBtns');
-      wrap.innerHTML = '';
-      ERROR_REASONS.forEach(reason => {
-        const btn = document.createElement('button');
-        const active = card.errorReason === reason;
-        btn.className = `px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${
-          active ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-rose-700 border-rose-200 hover:bg-rose-100'
-        }`;
-        btn.textContent = reason;
-        btn.onclick = () => {
-          card.errorReason = reason;
-          saveStorage();
-          enqueueAndSyncRecord({
-            id: card.id, subject: card.subject, mode: '概念學習',
-            front: card.front, status: card.status, errorReason: reason,
-            reviewCount: card.reviewCount, lastReview: card.lastReview
-          });
-          showToast(`已標記錯因：${reason}`);
-          nextFlashcard();
-        };
-        wrap.appendChild(btn);
-      });
-      box.classList.remove('hidden');
-    }
-
-    // =========================================================================
-    // 7. 模式 2 & 3：基礎題（概念選擇）＆ 進階題（情境應用）
-    // =========================================================================
-    function startQuizRound(pool) {
-      ui.qzPool = pool;
-      ui.qzIdx = 0;
-      ui.qzCorrectCount = 0;
-      ui.qzRoundWrongs = [];
-      document.getElementById('qzSummaryCard').classList.add('hidden');
-      renderQuizQuestion();
-    }
-
-    function renderQuizQuestion() {
-      const emptyEl = document.getElementById('qzEmptyState');
-      const cardEl = document.getElementById('qzCard');
-      document.getElementById('qzSummaryCard').classList.add('hidden');
-
-      if (!ui.qzPool.length) {
-        emptyEl.classList.remove('hidden');
-        cardEl.classList.add('hidden');
-        document.getElementById('qzCounter').textContent = '0 / 0 題';
-        document.getElementById('qzProgressBar').style.width = '0%';
-        return;
+        document.getElementById('filterBar').classList.toggle('hidden', mode === 'guide');
+        document.getElementById('viewFlashcard').classList.toggle('hidden', mode !== 'flashcard');
+        document.getElementById('viewQuiz').classList.toggle('hidden', mode !== 'basic' && mode !== 'advanced');
+        document.getElementById('viewGuide').classList.toggle('hidden', mode !== 'guide');
+        renderFilters();
+        refreshCurrentView();
       }
 
-      emptyEl.classList.add('hidden');
-      cardEl.classList.remove('hidden');
-
-      const q = ui.qzPool[ui.qzIdx];
-      ui.qzAnswered = false;
-      const st = getStatusStyle(q.status);
-
-      document.getElementById('qzCounter').textContent = `第 ${ui.qzIdx + 1} / ${ui.qzPool.length} 題`;
-      document.getElementById('qzRoundScore').textContent = `本輪答對：${ui.qzCorrectCount} 題`;
-      document.getElementById('qzProgressBar').style.width = `${((ui.qzIdx + 1) / ui.qzPool.length) * 100}%`;
-
-      document.getElementById('qzId').textContent = q.id;
-      document.getElementById('qzSubject').textContent = q.subject;
-      document.getElementById('qzTopic').textContent = q.category || '';
-      document.getElementById('qzLevelBadge').textContent = q.level === 'basic' ? '基礎題（概念選擇）' : '進階題（情境應用）';
-
-      const sBadge = document.getElementById('qzStatusBadge');
-      sBadge.textContent = st.text;
-      sBadge.className = `px-2.5 py-1 rounded-full text-xs font-bold ${st.cls}`;
-
-      // 進階情境題閱讀強化樣式
-      const stemWrap = document.getElementById('qzStemWrap');
-      const scenLabel = document.getElementById('qzScenarioLabel');
-      const stemEl = document.getElementById('qzStem');
-      if (q.level === 'advanced') {
-        stemWrap.className = 'bg-brand-light/40 border-l-4 border-brand rounded-2xl p-4 sm:p-5';
-        scenLabel.classList.remove('hidden');
-        stemEl.className = 'text-base sm:text-[17px] font-medium text-slate-800 leading-8 whitespace-pre-line';
-      } else {
-        stemWrap.className = '';
-        scenLabel.classList.add('hidden');
-        stemEl.className = 'text-base sm:text-lg font-semibold text-slate-800 leading-relaxed whitespace-pre-line';
+      function refreshCurrentView() {
+        if (ui.mode === 'flashcard') {
+          ui.fcPool = filterItems(state.cards);
+          ui.fcIdx = 0;
+          renderFlashcard();
+        } else if (ui.mode === 'basic' || ui.mode === 'advanced') {
+          const modeQs = state.questions.filter(function (q) { return q.mode === ui.mode; });
+          ui.qzPool = filterItems(modeQs);
+          ui.qzIdx = 0;
+          ui.qzCorrectCount = 0;
+          renderQuizQuestion();
+        } else if (ui.mode === 'guide') {
+          renderGuideView();
+        }
       }
-      stemEl.textContent = q.question;
 
-      // 渲染選項
-      const optWrap = document.getElementById('qzOptions');
-      optWrap.innerHTML = '';
-      q.options.forEach((opt, idx) => {
-        const btn = document.createElement('button');
-        btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-brand/50 hover:bg-brand-light/30 text-sm sm:text-base text-slate-700 font-medium transition active:scale-[0.99]';
-        btn.textContent = opt;
-        btn.onclick = () => handleQuizAnswer(idx);
-        optWrap.appendChild(btn);
-      });
-
-      document.getElementById('qzFeedbackArea').classList.add('hidden');
-      document.getElementById('qzNextBtn').textContent =
-        ui.qzIdx === ui.qzPool.length - 1 ? '查看本輪結算 →' : '下一題 →';
-    }
-
-    function handleQuizAnswer(selectedIdx) {
-      if (ui.qzAnswered) return;
-      ui.qzAnswered = true;
-
-      const q = ui.qzPool[ui.qzIdx];
-      const isCorrect = selectedIdx === q.answerIndex;
-      const prevStatus = normalizeStatus(q.status);
-
-      // 標示對錯選項顏色
-      const btns = document.getElementById('qzOptions').querySelectorAll('button');
-      btns.forEach((btn, idx) => {
-        btn.disabled = true;
-        if (idx === q.answerIndex) {
-          btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-[#15803D] bg-[#DCFCE7] text-[#15803D] font-bold text-sm sm:text-base';
-        } else if (idx === selectedIdx && !isCorrect) {
-          btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-[#DC2626] bg-[#FEE2E2] text-[#DC2626] font-bold text-sm sm:text-base';
+      // =========================================================================
+      // 7. 模式 1：概念學習卡 + 目錄快速跳轉
+      // =========================================================================
+      function renderFlashcardDirectory() {
+        const sel = document.getElementById('fcQuickSelect');
+        sel.innerHTML = '';
+        if (!ui.fcPool.length) {
+          const opt = document.createElement('option');
+          opt.value = '0';
+          opt.textContent = '無符合卡片';
+          sel.appendChild(opt);
         } else {
-          btn.className = 'w-full text-left p-4 rounded-2xl border border-slate-100 bg-slate-50 text-slate-400 text-sm sm:text-base';
+          ui.fcPool.forEach(function (c, idx) {
+            const opt = document.createElement('option');
+            opt.value = String(idx);
+            const title = c.front.length > 20 ? c.front.slice(0, 20) + '…' : c.front;
+            opt.textContent = (idx + 1) + '. [' + c.id + '] ' + (c.category || c.subject) + '｜' + title;
+            if (idx === ui.fcIdx) opt.selected = true;
+            sel.appendChild(opt);
+          });
         }
-      });
 
-      q.reviewCount = (q.reviewCount || 0) + 1;
-      q.lastReview = getTodayStr();
-
-      const banner = document.getElementById('qzResultBanner');
-      banner.innerHTML = '';
-
-      if (isCorrect) {
-        ui.qzCorrectCount += 1;
-        q.status = prevStatus === '🔴 紅燈' ? '🟡 黃燈' : '🟢 綠燈';
-        if (q.status === '🟢 綠燈') q.errorReason = '';
-
-        banner.className = 'rounded-2xl p-4 border border-[#BBF7D0] bg-[#DCFCE7]/50 space-y-2.5';
-        const title = document.createElement('div');
-        title.className = 'font-bold text-[#15803D] text-sm sm:text-base';
-        title.textContent = prevStatus === '🔴 紅燈'
-          ? '✅ 答對了！已自動從 🔴 紅燈升級為 🟡 黃燈'
-          : '✅ 答對了！已自動標記為 🟢 綠燈（已精熟）';
-        banner.appendChild(title);
-
-        if (q.status !== '🟢 綠燈') {
-          const greenBtn = document.createElement('button');
-          greenBtn.className = 'px-3 py-1.5 rounded-xl bg-[#15803D] text-white text-xs font-bold hover:opacity-90 transition';
-          greenBtn.textContent = '已完全掌握，直接標記為 🟢 綠燈';
-          greenBtn.onclick = () => {
-            q.status = '🟢 綠燈';
-            q.errorReason = '';
-            saveStorage();
-            enqueueAndSyncRecord({
-              id: q.id, subject: q.subject, mode: q.level === 'basic' ? '基礎題' : '進階題',
-              question: q.question, isCorrect: true, status: q.status, errorReason: '',
-              reviewCount: q.reviewCount, lastReview: q.lastReview
-            });
-            const st = getStatusStyle(q.status);
-            const sb = document.getElementById('qzStatusBadge');
-            sb.textContent = st.text;
-            sb.className = `px-2.5 py-1 rounded-full text-xs font-bold ${st.cls}`;
-            greenBtn.textContent = '✓ 已標記為 🟢 綠燈';
-            greenBtn.disabled = true;
-          };
-          banner.appendChild(greenBtn);
+        if (!ui.fcDirOpen) return;
+        const list = document.getElementById('fcDirList');
+        list.innerHTML = '';
+        if (!ui.fcPool.length) {
+          const empty = document.createElement('div');
+          empty.className = 'col-span-full text-center text-xs text-slate-400 py-4';
+          empty.textContent = '目前篩選條件下沒有概念卡';
+          list.appendChild(empty);
+          return;
         }
-      } else {
-        ui.qzRoundWrongs.push(q);
-        q.status = '🔴 紅燈';
-        q.wrongCount = (q.wrongCount || 0) + 1;
 
-        banner.className = 'rounded-2xl p-4 border border-[#FCA5A5] bg-[#FEE2E2]/60 space-y-2.5';
-        const title = document.createElement('div');
-        title.className = 'font-bold text-[#DC2626] text-sm sm:text-base';
-        title.textContent = '❌ 答錯了！已自動標記為 🔴 紅燈並收入攻略，請點選錯因歸因：';
-        banner.appendChild(title);
-
-        const wrap = document.createElement('div');
-        wrap.className = 'flex flex-wrap gap-2';
-        ERROR_REASONS.forEach(reason => {
+        ui.fcPool.forEach(function (c, idx) {
           const btn = document.createElement('button');
-          btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-rose-700 border border-rose-200 hover:bg-rose-600 hover:text-white transition';
-          btn.textContent = reason;
-          btn.onclick = () => {
-            q.errorReason = reason;
+          btn.type = 'button';
+          const isCurrent = idx === ui.fcIdx;
+          btn.className = 'text-left p-3 rounded-2xl border transition flex flex-col gap-1 ' +
+            (isCurrent ? 'border-brand bg-brand-light/70 ring-2 ring-brand/30' : 'border-slate-200/80 bg-slate-50/70 hover:bg-white hover:border-brand/40');
+
+          const topRow = document.createElement('div');
+          topRow.className = 'flex items-center justify-between gap-1.5 w-full';
+
+          const leftWrap = document.createElement('div');
+          leftWrap.className = 'flex items-center gap-1.5 min-w-0';
+
+          const idSpan = document.createElement('span');
+          idSpan.className = 'font-mono text-[11px] font-bold text-slate-600 shrink-0';
+          idSpan.textContent = c.id;
+
+          const catSpan = document.createElement('span');
+          catSpan.className = 'px-2 py-0.5 rounded-md bg-white text-indigo-700 border border-indigo-100 text-[10px] font-bold truncate';
+          catSpan.textContent = c.category || c.subject;
+
+          leftWrap.appendChild(idSpan);
+          leftWrap.appendChild(catSpan);
+
+          const stSpan = document.createElement('span');
+          stSpan.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ' + getStatusBadgeClass(c.status);
+          stSpan.textContent = normalizeStatus(c.status);
+
+          topRow.appendChild(leftWrap);
+          topRow.appendChild(stSpan);
+
+          const titleDiv = document.createElement('div');
+          titleDiv.className = 'text-xs sm:text-sm font-semibold text-slate-800 leading-snug line-clamp-2';
+          titleDiv.textContent = c.front;
+
+          btn.appendChild(topRow);
+          btn.appendChild(titleDiv);
+
+          btn.addEventListener('click', function () {
+            ui.fcIdx = idx;
+            renderFlashcard();
+            document.getElementById('fcCardWrapper').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          });
+          list.appendChild(btn);
+        });
+      }
+
+      function renderFlashcard() {
+        const emptyEl = document.getElementById('fcEmptyState');
+        const wrapEl = document.getElementById('fcCardWrapper');
+        ui.fcFlipped = false;
+        ui.fcHintOpen = false;
+        document.getElementById('fcBackPanel').classList.add('hidden');
+        document.getElementById('fcErrorReasonBox').classList.add('hidden');
+        document.getElementById('fcFlipBtn').textContent = '🔄 翻看解析（空白鍵）';
+
+        if (!ui.fcPool.length) {
+          emptyEl.classList.remove('hidden');
+          wrapEl.classList.add('hidden');
+          document.getElementById('fcCounter').textContent = '第 0 / 0 張';
+          document.getElementById('fcProgressBar').style.width = '0%';
+          renderFlashcardDirectory();
+          return;
+        }
+
+        emptyEl.classList.add('hidden');
+        wrapEl.classList.remove('hidden');
+        if (ui.fcIdx >= ui.fcPool.length) ui.fcIdx = 0;
+        if (ui.fcIdx < 0) ui.fcIdx = ui.fcPool.length - 1;
+
+        const card = ui.fcPool[ui.fcIdx];
+        document.getElementById('fcCounter').textContent = '第 ' + (ui.fcIdx + 1) + ' / ' + ui.fcPool.length + ' 張';
+        document.getElementById('fcProgressBar').style.width = Math.round(((ui.fcIdx + 1) / ui.fcPool.length) * 100) + '%';
+        renderFlashcardDirectory();
+
+        document.getElementById('fcId').textContent = card.id;
+        document.getElementById('fcSubject').textContent = card.subject;
+        document.getElementById('fcCategory').textContent = card.category || '一般';
+
+        const stBadge = document.getElementById('fcStatusBadge');
+        stBadge.textContent = normalizeStatus(card.status);
+        stBadge.className = 'text-xs font-bold px-3 py-1 rounded-full ' + getStatusBadgeClass(card.status);
+
+        document.getElementById('fcFront').textContent = card.front;
+        document.getElementById('fcBack').textContent = card.back;
+
+        const hintArea = document.getElementById('fcHintArea');
+        const hintText = document.getElementById('fcHintText');
+        const hintBtn = document.getElementById('fcShowHintBtn');
+        if (card.hint) {
+          hintArea.classList.remove('hidden');
+          hintText.textContent = '💡 ' + card.hint;
+          hintText.classList.add('hidden');
+          hintBtn.classList.remove('hidden');
+        } else {
+          hintArea.classList.add('hidden');
+        }
+
+        const noteBox = document.getElementById('fcNoteBox');
+        if (card.note) {
+          noteBox.classList.remove('hidden');
+          document.getElementById('fcNote').textContent = card.note;
+        } else {
+          noteBox.classList.add('hidden');
+        }
+
+        document.getElementById('fcMetaInfo').textContent =
+          '複習次數：' + (card.reviewCount || 0) + ' 次｜最後複習：' + (card.lastReview || '尚未紀錄');
+        document.getElementById('fcCurrentErrorReason').textContent =
+          card.errorReason ? ('目前錯因：' + card.errorReason) : '';
+      }
+
+      function toggleFlashcardFlip() {
+        if (!ui.fcPool.length) return;
+        ui.fcFlipped = !ui.fcFlipped;
+        document.getElementById('fcBackPanel').classList.toggle('hidden', !ui.fcFlipped);
+        document.getElementById('fcFlipBtn').textContent = ui.fcFlipped ? '🙈 收起解析（空白鍵）' : '🔄 翻看解析（空白鍵）';
+      }
+
+      function rateCurrentCard(newStatus) {
+        if (!ui.fcPool.length) return;
+        const card = ui.fcPool[ui.fcIdx];
+        card.status = newStatus;
+        card.reviewCount = (Number(card.reviewCount) || 0) + 1;
+        card.lastReview = getTodayStr();
+        if (newStatus === '🟢 綠燈') {
+          card.errorReason = '';
+          document.getElementById('fcErrorReasonBox').classList.add('hidden');
+        } else {
+          renderErrorChips('fcErrorChips', card.errorReason, function (reason) {
+            card.errorReason = reason;
+            document.getElementById('fcCurrentErrorReason').textContent = '目前錯因：' + reason;
             saveStorage();
-            enqueueAndSyncRecord({
-              id: q.id, subject: q.subject, mode: q.level === 'basic' ? '基礎題' : '進階題',
-              question: q.question, isCorrect: false, status: q.status, errorReason: reason,
-              reviewCount: q.reviewCount, lastReview: q.lastReview
+            syncRecordToSheet({
+              id: card.id, subject: card.subject, mode: '概念學習卡', target: 'card',
+              front: card.front, status: card.status, errorReason: card.errorReason,
+              reviewCount: card.reviewCount, lastReview: card.lastReview
             });
-            wrap.querySelectorAll('button').forEach(b => {
-              b.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-rose-700 border border-rose-200';
-            });
-            btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-600 text-white border border-rose-600';
-            showToast(`已記錄錯因：${reason}`);
-          };
+            showToast('📝 已標記錯因：' + reason);
+          });
+          document.getElementById('fcErrorReasonBox').classList.remove('hidden');
+        }
+
+        const stBadge = document.getElementById('fcStatusBadge');
+        stBadge.textContent = newStatus;
+        stBadge.className = 'text-xs font-bold px-3 py-1 rounded-full ' + getStatusBadgeClass(newStatus);
+        document.getElementById('fcMetaInfo').textContent =
+          '複習次數：' + card.reviewCount + ' 次｜最後複習：' + card.lastReview;
+
+        saveStorage();
+        renderFilters();
+        renderFlashcardDirectory();
+        syncRecordToSheet({
+          id: card.id, subject: card.subject, mode: '概念學習卡', target: 'card',
+          front: card.front, status: card.status, errorReason: card.errorReason || '',
+          reviewCount: card.reviewCount, lastReview: card.lastReview
+        });
+        showToast('已更新為 ' + newStatus);
+      }
+
+      function renderErrorChips(containerId, activeReason, onSelect) {
+        const wrap = document.getElementById(containerId);
+        wrap.innerHTML = '';
+        ERROR_REASONS.forEach(function (reason) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isSelected = activeReason === reason;
+          btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold transition ' +
+            (isSelected ? 'bg-rose-600 text-white' : 'bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200');
+          btn.textContent = reason;
+          btn.addEventListener('click', function () {
+            onSelect(reason);
+            renderErrorChips(containerId, reason, onSelect);
+          });
           wrap.appendChild(btn);
         });
-        banner.appendChild(wrap);
       }
 
-      saveStorage();
-      enqueueAndSyncRecord({
-        id: q.id, subject: q.subject, mode: q.level === 'basic' ? '基礎題' : '進階題',
-        question: q.question, isCorrect, status: q.status, errorReason: q.errorReason || '',
-        reviewCount: q.reviewCount, lastReview: q.lastReview
-      });
-
-      const st = getStatusStyle(q.status);
-      const sb = document.getElementById('qzStatusBadge');
-      sb.textContent = st.text;
-      sb.className = `px-2.5 py-1 rounded-full text-xs font-bold ${st.cls}`;
-
-      document.getElementById('qzRoundScore').textContent = `本輪答對：${ui.qzCorrectCount} 題`;
-      document.getElementById('qzExplanation').textContent = q.explanation || '無詳解';
-      document.getElementById('qzFeedbackArea').classList.remove('hidden');
-    }
-
-    function nextQuizQuestion() {
-      if (ui.qzIdx < ui.qzPool.length - 1) {
-        ui.qzIdx += 1;
-        renderQuizQuestion();
-      } else {
-        document.getElementById('qzCard').classList.add('hidden');
-        document.getElementById('qzSummaryCard').classList.remove('hidden');
-        const total = ui.qzPool.length;
-        const acc = total > 0 ? Math.round((ui.qzCorrectCount / total) * 100) : 0;
-        document.getElementById('sumTotal').textContent = total;
-        document.getElementById('sumCorrect').textContent = ui.qzCorrectCount;
-        document.getElementById('sumAcc').textContent = `${acc}%`;
-        document.getElementById('qzSummaryMsg').textContent =
-          acc === 100 ? '全數答對！手感絕佳！' : '答錯的題目已自動標記紅燈並收錄至「考前錯題與概念攻略」。';
-        document.getElementById('retryWrongBtn').classList.toggle('hidden', ui.qzRoundWrongs.length === 0);
-      }
-    }
-
-    function retryRoundWrong() {
-      if (ui.qzRoundWrongs.length) {
-        startQuizRound([...ui.qzRoundWrongs]);
-      }
-    }
-
-    // =========================================================================
-    // 8. 模式 4：考前錯題與概念攻略（弱點診斷 + PDF 列印 + Markdown 複製）
-    // =========================================================================
-    function setGuideScope(scope) {
-      ui.guideScope = scope;
-      renderGuide();
-    }
-
-    function renderGuide() {
-      // 更新範圍按鈕樣式
-      document.querySelectorAll('.gscope-btn').forEach(btn => {
-        const active = btn.dataset.gscope === ui.guideScope;
-        btn.className = `gscope-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
-          active ? 'bg-brand text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-        }`;
-      });
-
-      // 更新考科群組篩選按鈕
-      const ggWrap = document.getElementById('guideGroupWrap');
-      ggWrap.innerHTML = '';
-      GROUPS.forEach(g => {
-        const btn = document.createElement('button');
-        const active = ui.guideGroup === g;
-        btn.className = `px-3 py-1 rounded-full text-xs font-bold transition shrink-0 ${
-          active ? 'bg-slate-800 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-        }`;
-        btn.textContent = g;
-        btn.onclick = () => {
-          ui.guideGroup = g;
-          renderGuide();
-        };
-        ggWrap.appendChild(btn);
-      });
-
-      const scopeLabelMap = {
-        red: '只看 🔴 紅燈（考前急救）',
-        red_yellow: '🔴 紅燈＋🟡 黃燈（總複習）',
-        wrong: '全部曾答錯紀錄'
-      };
-      document.getElementById('printMeta').textContent =
-        `產生日期：${getTodayStr()}｜篩選範圍：${scopeLabelMap[ui.guideScope]}｜考科群組：${ui.guideGroup}`;
-
-      const allItems = [...state.cards, ...state.questions];
-
-      // 1. 各科目紅燈橫向進度條
-      const redBars = document.getElementById('diagRedBars');
-      redBars.innerHTML = '';
-      const subjRedCounts = state.subjects.map(s => ({
-        subject: s,
-        count: allItems.filter(i => i.subject === s && normalizeStatus(i.status) === '🔴 紅燈').length
-      }));
-      const maxRed = Math.max(1, ...subjRedCounts.map(x => x.count));
-
-      subjRedCounts.forEach(item => {
-        const row = document.createElement('div');
-        row.className = 'flex items-center gap-2 text-xs';
-        row.innerHTML = `
-          <span class="w-24 font-semibold text-slate-700 truncate shrink-0">${item.subject}</span>
-          <div class="flex-1 h-2.5 bg-slate-100 rounded-full overflow-hidden">
-            <div style="width:${(item.count / maxRed) * 100}%" class="h-full bg-[#EF4444] rounded-full transition-all"></div>
-          </div>
-          <span class="w-10 text-right font-bold ${item.count > 0 ? 'text-[#DC2626]' : 'text-slate-400'}">${item.count} 筆</span>
-        `;
-        redBars.appendChild(row);
-      });
-
-      // 2. 五大錯因分布統計
-      const errBars = document.getElementById('diagErrorBars');
-      errBars.innerHTML = '';
-      const errMap = {};
-      ERROR_REASONS.forEach(r => errMap[r] = 0);
-      allItems.forEach(i => {
-        if (i.errorReason && errMap[i.errorReason] !== undefined) errMap[i.errorReason] += 1;
-      });
-      const maxErr = Math.max(1, ...Object.values(errMap));
-
-      ERROR_REASONS.forEach(r => {
-        const cnt = errMap[r];
-        const row = document.createElement('div');
-        row.className = 'flex items-center gap-2 text-xs';
-        row.innerHTML = `
-          <span class="w-16 font-semibold text-slate-700 shrink-0">${r}</span>
-          <div class="flex-1 h-2.5 bg-slate-100 rounded-full overflow-hidden">
-            <div style="width:${(cnt / maxErr) * 100}%" class="h-full bg-brand rounded-full transition-all"></div>
-          </div>
-          <span class="w-10 text-right font-bold text-slate-700">${cnt} 次</span>
-        `;
-        errBars.appendChild(row);
-      });
-
-      // 3. 依科目分區輸出攻略內容
-      const container = document.getElementById('guideContent');
-      container.innerHTML = '';
-
-      const matchScope = (item) => {
-        const st = normalizeStatus(item.status);
-        if (ui.guideScope === 'red') return st === '🔴 紅燈';
-        if (ui.guideScope === 'red_yellow') return st === '🔴 紅燈' || st === '🟡 黃燈';
-        return (item.wrongCount || 0) > 0 || Boolean(item.errorReason);
-      };
-
-      const targetSubjects = ui.guideGroup === '全部科目'
-        ? state.subjects
-        : state.subjects.filter(s => getSubjectGroup(s) === ui.guideGroup);
-
-      let totalOutput = 0;
-
-      targetSubjects.forEach(subj => {
-        const cList = state.cards.filter(c => c.subject === subj && matchScope(c));
-        const qList = state.questions.filter(q => q.subject === subj && matchScope(q));
-        if (!cList.length && !qList.length) return;
-        totalOutput += cList.length + qList.length;
-
-        const sec = document.createElement('div');
-        sec.className = 'bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/80 print-shadow-none space-y-5';
-        sec.innerHTML = `
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h2 class="text-lg font-bold text-brand">${subj}｜考前攻略</h2>
-            <span class="text-xs font-semibold text-slate-500">概念卡 ${cList.length} 張｜選擇題 ${qList.length} 題</span>
-          </div>
-        `;
-
-        if (cList.length) {
-          const cWrap = document.createElement('div');
-          cWrap.className = 'space-y-3';
-          cWrap.innerHTML = `<h3 class="text-sm font-bold text-slate-700">📌 高風險概念卡（含破題口訣）</h3>`;
-          cList.forEach(c => {
-            const st = getStatusStyle(c.status);
-            const div = document.createElement('div');
-            div.className = 'p-4 rounded-2xl bg-slate-50 border border-slate-200/70 print-break-inside-avoid space-y-1.5';
-            div.innerHTML = `
-              <div class="flex items-center justify-between flex-wrap gap-2">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="font-mono text-xs font-bold text-slate-600">${c.id}</span>
-                  <span class="text-xs font-bold text-brand">${c.category || ''}</span>
-                  ${c.errorReason ? `<span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-700 text-[11px] font-bold">錯因：${c.errorReason}</span>` : ''}
-                </div>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${st.cls}">${st.text}</span>
-              </div>
-              <div class="font-bold text-slate-800 text-sm sm:text-base">${c.front}</div>
-              <div class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">${c.back}</div>
-              ${c.hint ? `<div class="text-xs text-amber-900 bg-amber-50 border border-amber-200/60 px-3 py-1.5 rounded-lg">💡 ${c.hint}</div>` : ''}
-            `;
-            cWrap.appendChild(div);
-          });
-          sec.appendChild(cWrap);
-        }
-
-        if (qList.length) {
-          const qWrap = document.createElement('div');
-          qWrap.className = 'space-y-3 pt-2';
-          qWrap.innerHTML = `<h3 class="text-sm font-bold text-rose-700">🎯 錯題剖析（含正解與詳解）</h3>`;
-          qList.forEach(q => {
-            const st = getStatusStyle(q.status);
-            const div = document.createElement('div');
-            div.className = 'p-4 rounded-2xl bg-rose-50/30 border border-rose-200/70 print-break-inside-avoid space-y-2';
-            div.innerHTML = `
-              <div class="flex items-center justify-between flex-wrap gap-2">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="font-mono text-xs font-bold text-slate-600">${q.id}</span>
-                  <span class="text-xs font-bold text-indigo-700">${q.level === 'basic' ? '基礎題' : '進階情境題'}</span>
-                  ${q.errorReason ? `<span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-700 text-[11px] font-bold">錯因：${q.errorReason}</span>` : ''}
-                </div>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${st.cls}">${st.text}</span>
-              </div>
-              <div class="font-semibold text-slate-800 text-sm leading-relaxed">${q.question}</div>
-              <div class="text-xs sm:text-sm font-bold text-[#15803D] bg-[#DCFCE7]/60 px-3 py-1.5 rounded-lg">
-                ✅ 正解：${q.options[q.answerIndex]}
-              </div>
-              <div class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                <strong>詳解：</strong>${q.explanation}
-              </div>
-            `;
-            qWrap.appendChild(div);
-          });
-          sec.appendChild(qWrap);
-        }
-
-        container.appendChild(sec);
-      });
-
-      if (totalOutput === 0) {
-        container.innerHTML = `
-          <div class="bg-white rounded-3xl p-10 text-center border border-slate-200">
-            <div class="text-4xl mb-2">🎉</div>
-            <h3 class="text-lg font-bold text-slate-800">目前篩選範圍內沒有待複習項目！</h3>
-            <p class="text-sm text-slate-500 mt-1">可切換為「🔴 紅燈＋🟡 黃燈（總複習）」檢視更多重點。</p>
-          </div>
-        `;
-      }
-    }
-
-    function copyMarkdownGuide() {
-      const matchScope = (item) => {
-        const st = normalizeStatus(item.status);
-        if (ui.guideScope === 'red') return st === '🔴 紅燈';
-        if (ui.guideScope === 'red_yellow') return st === '🔴 紅燈' || st === '🟡 黃燈';
-        return (item.wrongCount || 0) > 0 || Boolean(item.errorReason);
-      };
-      const targetSubjects = ui.guideGroup === '全部科目'
-        ? state.subjects
-        : state.subjects.filter(s => getSubjectGroup(s) === ui.guideGroup);
-
-      let md = `# 116 台中市英語教甄｜考前錯題與概念攻略 (${getTodayStr()})\n\n`;
-      targetSubjects.forEach(subj => {
-        const cList = state.cards.filter(c => c.subject === subj && matchScope(c));
-        const qList = state.questions.filter(q => q.subject === subj && matchScope(q));
-        if (!cList.length && !qList.length) return;
-        md += `## ${subj}\n\n`;
-        if (cList.length) {
-          md += `### 📌 核心概念\n`;
-          cList.forEach(c => {
-            md += `- **[${c.id}] ${c.front}** (${c.status}${c.errorReason ? `｜錯因：${c.errorReason}` : ''})\n`;
-            md += `  - 解析：${c.back.replace(/\n/g, ' ')}\n`;
-            if (c.hint) md += `  - 💡 口訣：${c.hint}\n`;
-          });
-          md += `\n`;
-        }
-        if (qList.length) {
-          md += `### 🎯 錯題剖析\n`;
-          qList.forEach(q => {
-            md += `- **[${q.id}]** ${q.question}\n`;
-            md += `  - ✅ 正解：${q.options[q.answerIndex]}\n`;
-            md += `  - 詳解：${q.explanation}\n`;
-          });
-          md += `\n`;
-        }
-      });
-
-      const ta = document.createElement('textarea');
-      ta.value = md;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('📋 已複製 Markdown 考前攻略到剪貼簿！');
-      } catch (e) {
-        showToast('複製失敗，請改用列印／另存 PDF');
-      }
-      document.body.removeChild(ta);
-    }
-
-    // =========================================================================
-    // 9. Google 試算表雙向同步機制 (Apps Script API + 離線佇列)
-    // =========================================================================
-    function openSettingsModal() {
-      document.getElementById('gasUrlInput').value = localStorage.getItem(GAS_URL_KEY) || '';
-      document.getElementById('resetConfirmBox').classList.add('hidden');
-      document.getElementById('settingsModal').classList.remove('hidden');
-    }
-
-    function closeSettingsModal() {
-      document.getElementById('settingsModal').classList.add('hidden');
-    }
-
-    function saveGasUrl() {
-      const val = document.getElementById('gasUrlInput').value.trim();
-      localStorage.setItem(GAS_URL_KEY, val);
-      updateConnUI();
-      showToast(val ? '💾 已儲存 Apps Script 網址' : '已切換為本機離線模式');
-    }
-
-    function clearGasUrl() {
-      document.getElementById('gasUrlInput').value = '';
-      localStorage.removeItem(GAS_URL_KEY);
-      updateConnUI();
-      showToast('已清除網址，切換為本機離線模式');
-    }
-
-    async function testGasPing() {
-      const url = document.getElementById('gasUrlInput').value.trim() || localStorage.getItem(GAS_URL_KEY);
-      if (!url) {
-        showToast('請先輸入 Apps Script 網址');
-        return;
-      }
-      showToast('📡 正在測試連線...');
-      try {
-        const res = await fetch(`${url}?action=ping`);
-        const data = await res.json();
-        if (data && data.status === 'ok') {
-          showToast(`✅ 連線成功！${data.message || ''}`);
+      // =========================================================================
+      // 8. 模式 2 & 3：基礎概念題 / 進階情境題 + 目錄快速跳轉
+      // =========================================================================
+      function renderQuizDirectory() {
+        const sel = document.getElementById('qzQuickSelect');
+        sel.innerHTML = '';
+        if (!ui.qzPool.length) {
+          const opt = document.createElement('option');
+          opt.value = '0';
+          opt.textContent = '無符合題目';
+          sel.appendChild(opt);
         } else {
-          showToast('⚠️ 連線異常，請檢查部署權限');
+          ui.qzPool.forEach(function (q, idx) {
+            const opt = document.createElement('option');
+            opt.value = String(idx);
+            const title = q.question.length > 20 ? q.question.slice(0, 20) + '…' : q.question;
+            opt.textContent = (idx + 1) + '. [' + q.id + '] ' + (q.category || q.subject) + '｜' + title;
+            if (idx === ui.qzIdx) opt.selected = true;
+            sel.appendChild(opt);
+          });
         }
-      } catch (err) {
-        showToast('❌ 連線失敗，請確認網址與「所有人可存取」權限');
-      }
-    }
 
-    async function syncFromGoogleSheet() {
-      const url = localStorage.getItem(GAS_URL_KEY);
-      if (!url) {
-        openSettingsModal();
-        showToast('請先設定 Google Apps Script 網址');
-        return;
+        if (!ui.qzDirOpen) return;
+        const list = document.getElementById('qzDirList');
+        list.innerHTML = '';
+        if (!ui.qzPool.length) {
+          const empty = document.createElement('div');
+          empty.className = 'col-span-full text-center text-xs text-slate-400 py-4';
+          empty.textContent = '目前篩選條件下沒有選擇題';
+          list.appendChild(empty);
+          return;
+        }
+
+        ui.qzPool.forEach(function (q, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isCurrent = idx === ui.qzIdx;
+          btn.className = 'text-left p-3 rounded-2xl border transition flex flex-col gap-1 ' +
+            (isCurrent ? 'border-brand bg-brand-light/70 ring-2 ring-brand/30' : 'border-slate-200/80 bg-slate-50/70 hover:bg-white hover:border-brand/40');
+
+          const topRow = document.createElement('div');
+          topRow.className = 'flex items-center justify-between gap-1.5 w-full';
+
+          const leftWrap = document.createElement('div');
+          leftWrap.className = 'flex items-center gap-1.5 min-w-0';
+
+          const idSpan = document.createElement('span');
+          idSpan.className = 'font-mono text-[11px] font-bold text-slate-600 shrink-0';
+          idSpan.textContent = q.id;
+
+          const catSpan = document.createElement('span');
+          catSpan.className = 'px-2 py-0.5 rounded-md bg-white text-indigo-700 border border-indigo-100 text-[10px] font-bold truncate';
+          catSpan.textContent = q.category || q.subject;
+
+          leftWrap.appendChild(idSpan);
+          leftWrap.appendChild(catSpan);
+
+          const stSpan = document.createElement('span');
+          stSpan.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ' + getStatusBadgeClass(q.status);
+          stSpan.textContent = normalizeStatus(q.status);
+
+          topRow.appendChild(leftWrap);
+          topRow.appendChild(stSpan);
+
+          const titleDiv = document.createElement('div');
+          titleDiv.className = 'text-xs sm:text-sm font-semibold text-slate-800 leading-snug line-clamp-2';
+          titleDiv.textContent = q.question;
+
+          btn.appendChild(topRow);
+          btn.appendChild(titleDiv);
+
+          btn.addEventListener('click', function () {
+            ui.qzIdx = idx;
+            renderQuizQuestion();
+            document.getElementById('qzCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          });
+          list.appendChild(btn);
+        });
       }
-      showToast('🔄 正在從試算表拉取最新全科題庫...');
-      try {
-        const res = await fetch(`${url}?action=sync`);
-        const data = await res.json();
-        if (data && data.status === 'ok') {
-          if (Array.isArray(data.subjects) && data.subjects.length) {
-            state.subjects = data.subjects;
+
+      function renderQuizQuestion() {
+        const emptyEl = document.getElementById('qzEmptyState');
+        const cardEl = document.getElementById('qzCard');
+        ui.qzAnswered = false;
+        document.getElementById('qzFeedbackBox').classList.add('hidden');
+        document.getElementById('qzErrorReasonBox').classList.add('hidden');
+
+        if (!ui.qzPool.length) {
+          emptyEl.classList.remove('hidden');
+          cardEl.classList.add('hidden');
+          document.getElementById('qzCounter').textContent = '第 0 / 0 題';
+          document.getElementById('qzProgressBar').style.width = '0%';
+          renderQuizDirectory();
+          return;
+        }
+
+        emptyEl.classList.add('hidden');
+        cardEl.classList.remove('hidden');
+        if (ui.qzIdx >= ui.qzPool.length) ui.qzIdx = 0;
+        if (ui.qzIdx < 0) ui.qzIdx = ui.qzPool.length - 1;
+
+        const q = ui.qzPool[ui.qzIdx];
+        document.getElementById('qzCounter').textContent = '第 ' + (ui.qzIdx + 1) + ' / ' + ui.qzPool.length + ' 題';
+        document.getElementById('qzScoreBadge').textContent = '本輪答對：' + ui.qzCorrectCount + ' 題';
+        document.getElementById('qzProgressBar').style.width = Math.round(((ui.qzIdx + 1) / ui.qzPool.length) * 100) + '%';
+        renderQuizDirectory();
+
+        document.getElementById('qzId').textContent = q.id;
+        document.getElementById('qzSubject').textContent = q.subject;
+        document.getElementById('qzCategory').textContent = q.category || '綜合';
+
+        const stBadge = document.getElementById('qzStatusBadge');
+        stBadge.textContent = normalizeStatus(q.status);
+        stBadge.className = 'text-xs font-bold px-3 py-1 rounded-full ' + getStatusBadgeClass(q.status);
+
+        document.getElementById('qzQuestion').textContent = q.question;
+
+        const optWrap = document.getElementById('qzOptionsWrap');
+        optWrap.innerHTML = '';
+        const letters = ['A', 'B', 'C', 'D'];
+        (q.options || []).forEach(function (optText, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'qz-opt-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-indigo-50/60 hover:border-indigo-300 transition flex items-start gap-3';
+
+          const badge = document.createElement('span');
+          badge.className = 'w-7 h-7 rounded-lg bg-white border border-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0';
+          badge.textContent = letters[idx] || String(idx + 1);
+
+          const textSpan = document.createElement('span');
+          textSpan.className = 'text-sm sm:text-base text-slate-800 font-medium leading-snug pt-0.5';
+          textSpan.textContent = optText;
+
+          btn.appendChild(badge);
+          btn.appendChild(textSpan);
+
+          btn.addEventListener('click', function () {
+            handleQuizAnswer(idx);
+          });
+          optWrap.appendChild(btn);
+        });
+      }
+
+      function handleQuizAnswer(selectedIdx) {
+        if (ui.qzAnswered || !ui.qzPool.length) return;
+        ui.qzAnswered = true;
+
+        const q = ui.qzPool[ui.qzIdx];
+        const correctIdx = typeof q.answerIndex === 'number' ? q.answerIndex : ({ A: 0, B: 1, C: 2, D: 3 }[q.answer] || 0);
+        const isCorrect = selectedIdx === correctIdx;
+
+        const buttons = document.querySelectorAll('.qz-opt-btn');
+        buttons.forEach(function (btn, idx) {
+          btn.disabled = true;
+          if (idx === correctIdx) {
+            btn.className = 'qz-opt-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 flex items-start gap-3';
+          } else if (idx === selectedIdx && !isCorrect) {
+            btn.className = 'qz-opt-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 flex items-start gap-3';
+          } else {
+            btn.className = 'qz-opt-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border border-slate-200 bg-slate-50/40 opacity-60 flex items-start gap-3';
           }
-          if (Array.isArray(data.cards) && data.cards.length) {
-            state.cards = data.cards;
+        });
+
+        q.reviewCount = (Number(q.reviewCount) || 0) + 1;
+        q.lastReview = getTodayStr();
+        if (isCorrect) {
+          ui.qzCorrectCount++;
+          q.status = '🟢 綠燈';
+          q.errorReason = '';
+        } else {
+          q.status = '🔴 紅燈';
+        }
+
+        document.getElementById('qzScoreBadge').textContent = '本輪答對：' + ui.qzCorrectCount + ' 題';
+        const stBadge = document.getElementById('qzStatusBadge');
+        stBadge.textContent = q.status;
+        stBadge.className = 'text-xs font-bold px-3 py-1 rounded-full ' + getStatusBadgeClass(q.status);
+
+        const fbBox = document.getElementById('qzFeedbackBox');
+        fbBox.classList.remove('hidden');
+        fbBox.className = 'rounded-2xl p-4 sm:p-5 border space-y-3 ' +
+          (isCorrect ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/70 border-rose-200');
+
+        const fbTitle = document.getElementById('qzFeedbackTitle');
+        fbTitle.className = 'text-sm sm:text-base font-bold ' + (isCorrect ? 'text-emerald-800' : 'text-rose-800');
+        fbTitle.textContent = isCorrect
+          ? '🎉 答對了！已自動標記為 🟢 綠燈'
+          : '❌ 答錯了（正解：' + (['A', 'B', 'C', 'D'][correctIdx] || q.answer) + '），已自動標記為 🔴 紅燈';
+
+        document.getElementById('qzExplanation').textContent = '📖 詳解：' + (q.explanation || '無詳解');
+
+        const errBox = document.getElementById('qzErrorReasonBox');
+        if (!isCorrect) {
+          errBox.classList.remove('hidden');
+          renderErrorChips('qzErrorChips', q.errorReason, function (reason) {
+            q.errorReason = reason;
+            saveStorage();
+            syncRecordToSheet({
+              id: q.id, subject: q.subject, mode: q.mode, target: 'question',
+              question: q.question, isCorrect: false, status: q.status,
+              errorReason: q.errorReason, reviewCount: q.reviewCount, lastReview: q.lastReview
+            });
+            showToast('📝 已標記本題錯因：' + reason);
+          });
+        } else {
+          errBox.classList.add('hidden');
+        }
+
+        saveStorage();
+        renderFilters();
+        renderQuizDirectory();
+        syncRecordToSheet({
+          id: q.id, subject: q.subject, mode: q.mode, target: 'question',
+          question: q.question, isCorrect: isCorrect, status: q.status,
+          errorReason: q.errorReason || '', reviewCount: q.reviewCount, lastReview: q.lastReview
+        });
+      }
+
+      // =========================================================================
+      // 9. 模式 4：考前錯題與概念攻略
+      // =========================================================================
+      function getGuideItems() {
+        const all = state.cards.map(function (c) {
+          return { type: '概念卡', id: c.id, subject: c.subject, category: c.category, title: c.front, detail: c.back, hint: c.hint, status: normalizeStatus(c.status), errorReason: c.errorReason || '' };
+        }).concat(state.questions.map(function (q) {
+          return { type: q.mode === 'advanced' ? '進階情境題' : '基礎概念題', id: q.id, subject: q.subject, category: q.category, title: q.question, detail: '正解：' + q.answer + '｜' + (q.explanation || ''), hint: '', status: normalizeStatus(q.status), errorReason: q.errorReason || '' };
+        }));
+
+        return all.filter(function (item) {
+          if (ui.guideScope === 'red') return item.status === '🔴 紅燈';
+          if (ui.guideScope === 'red_yellow') return item.status === '🔴 紅燈' || item.status === '🟡 黃燈';
+          return true;
+        });
+      }
+
+      function renderGuideView() {
+        const allItems = state.cards.concat(state.questions);
+
+        // 1. 各科紅燈橫向進度條
+        const subWrap = document.getElementById('guideSubjectBars');
+        subWrap.innerHTML = '';
+        let maxRed = 1;
+        const subCounts = DEFAULT_SUBJECTS.map(function (sub) {
+          const reds = allItems.filter(function (x) { return x.subject === sub && normalizeStatus(x.status) === '🔴 紅燈'; }).length;
+          if (reds > maxRed) maxRed = reds;
+          return { subject: sub, reds: reds };
+        });
+
+        subCounts.forEach(function (row) {
+          const line = document.createElement('div');
+          line.className = 'flex items-center gap-2.5 text-xs';
+
+          const name = document.createElement('span');
+          name.className = 'w-24 font-semibold text-slate-700 truncate shrink-0';
+          name.textContent = row.subject;
+
+          const barBg = document.createElement('div');
+          barBg.className = 'flex-1 h-2.5 bg-slate-100 rounded-full overflow-hidden';
+
+          const barFill = document.createElement('div');
+          barFill.className = 'h-full bg-rose-500 rounded-full transition-all';
+          barFill.style.width = (row.reds > 0 ? Math.max(8, Math.round((row.reds / maxRed) * 100)) : 0) + '%';
+          barBg.appendChild(barFill);
+
+          const num = document.createElement('span');
+          num.className = 'w-8 text-right font-bold ' + (row.reds > 0 ? 'text-rose-600' : 'text-slate-400');
+          num.textContent = String(row.reds);
+
+          line.appendChild(name);
+          line.appendChild(barBg);
+          line.appendChild(num);
+          subWrap.appendChild(line);
+        });
+
+        // 2. 五大錯因分布
+        const errWrap = document.getElementById('guideErrorBars');
+        errWrap.innerHTML = '';
+        let maxErr = 1;
+        const errCounts = ERROR_REASONS.map(function (reason) {
+          const cnt = allItems.filter(function (x) { return (x.errorReason || '').trim() === reason; }).length;
+          if (cnt > maxErr) maxErr = cnt;
+          return { reason: reason, cnt: cnt };
+        });
+
+        errCounts.forEach(function (row) {
+          const line = document.createElement('div');
+          line.className = 'flex items-center gap-2.5 text-xs';
+
+          const name = document.createElement('span');
+          name.className = 'w-20 font-semibold text-slate-700 shrink-0';
+          name.textContent = row.reason;
+
+          const barBg = document.createElement('div');
+          barBg.className = 'flex-1 h-2.5 bg-slate-100 rounded-full overflow-hidden';
+
+          const barFill = document.createElement('div');
+          barFill.className = 'h-full bg-amber-500 rounded-full transition-all';
+          barFill.style.width = (row.cnt > 0 ? Math.max(8, Math.round((row.cnt / maxErr) * 100)) : 0) + '%';
+          barBg.appendChild(barFill);
+
+          const num = document.createElement('span');
+          num.className = 'w-8 text-right font-bold ' + (row.cnt > 0 ? 'text-amber-700' : 'text-slate-400');
+          num.textContent = String(row.cnt);
+
+          line.appendChild(name);
+          line.appendChild(barBg);
+          line.appendChild(num);
+          errWrap.appendChild(line);
+        });
+
+        // 3. 範圍按鈕樣式
+        document.querySelectorAll('.guide-scope-btn').forEach(function (btn) {
+          const active = btn.getAttribute('data-scope') === ui.guideScope;
+          btn.className = 'guide-scope-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition ' +
+            (active ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200');
+        });
+
+        // 4. 分科條列清單
+        const listWrap = document.getElementById('guideListContainer');
+        listWrap.innerHTML = '';
+        const items = getGuideItems();
+
+        if (!items.length) {
+          const empty = document.createElement('div');
+          empty.className = 'bg-white rounded-3xl p-10 text-center border border-slate-200/80 text-sm font-bold text-emerald-700';
+          empty.textContent = '🎉 太棒了！目前此範圍內沒有待加強項目。';
+          listWrap.appendChild(empty);
+          return;
+        }
+
+        const grouped = new Map();
+        items.forEach(function (item) {
+          if (!grouped.has(item.subject)) grouped.set(item.subject, []);
+          grouped.get(item.subject).push(item);
+        });
+
+        grouped.forEach(function (subItems, subName) {
+          const card = document.createElement('div');
+          card.className = 'bg-white rounded-3xl p-5 border border-slate-200/80 shadow-xs space-y-3 print-break-inside-avoid';
+
+          const h = document.createElement('h4');
+          h.className = 'text-base font-bold text-slate-900 pb-2 border-b border-slate-100 flex items-center justify-between';
+          h.textContent = subName + '（' + subItems.length + ' 項）';
+          card.appendChild(h);
+
+          subItems.forEach(function (it) {
+            const box = document.createElement('div');
+            box.className = 'p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1.5 print-break-inside-avoid';
+
+            const meta = document.createElement('div');
+            meta.className = 'flex flex-wrap items-center gap-1.5 text-[11px] font-bold';
+
+            const idEl = document.createElement('span');
+            idEl.className = 'font-mono px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700';
+            idEl.textContent = it.id;
+
+            const typeEl = document.createElement('span');
+            typeEl.className = 'px-2 py-0.5 rounded bg-indigo-50 text-indigo-700';
+            typeEl.textContent = it.type + (it.category ? '・' + it.category : '');
+
+            const stEl = document.createElement('span');
+            stEl.className = 'px-2 py-0.5 rounded-full ' + getStatusBadgeClass(it.status);
+            stEl.textContent = it.status;
+
+            meta.appendChild(idEl);
+            meta.appendChild(typeEl);
+            meta.appendChild(stEl);
+
+            if (it.errorReason) {
+              const erEl = document.createElement('span');
+              erEl.className = 'px-2 py-0.5 rounded bg-rose-100 text-rose-700';
+              erEl.textContent = '錯因：' + it.errorReason;
+              meta.appendChild(erEl);
+            }
+
+            const qDiv = document.createElement('div');
+            qDiv.className = 'text-sm font-bold text-slate-900';
+            qDiv.textContent = it.title;
+
+            const aDiv = document.createElement('div');
+            aDiv.className = 'text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line';
+            aDiv.textContent = it.detail;
+
+            box.appendChild(meta);
+            box.appendChild(qDiv);
+            box.appendChild(aDiv);
+            card.appendChild(box);
+          });
+
+          listWrap.appendChild(card);
+        });
+      }
+
+      function exportMarkdownGuide() {
+        const items = getGuideItems();
+        const lines = ['# 116 台中市國小英語專長教甄｜考前錯題與概念攻略', '產出日期：' + getTodayStr(), ''];
+        const grouped = new Map();
+        items.forEach(function (it) {
+          if (!grouped.has(it.subject)) grouped.set(it.subject, []);
+          grouped.get(it.subject).push(it);
+        });
+        grouped.forEach(function (subItems, sub) {
+          lines.push('## ' + sub + '（' + subItems.length + ' 項）');
+          subItems.forEach(function (it) {
+            lines.push('- **[' + it.id + '] ' + it.status + (it.errorReason ? '｜' + it.errorReason : '') + '** ' + it.title);
+            lines.push('  - 解析：' + it.detail.replace(/\n/g, ' '));
+          });
+          lines.push('');
+        });
+        copyToClipboard(lines.join('\n'));
+      }
+
+      // =========================================================================
+      // 10. Google Apps Script v2.0 雙向同步與離線佇列
+      // =========================================================================
+      async function syncFromSheet(silent) {
+        const url = getSavedGasUrl();
+        if (!url) {
+          if (!silent) {
+            showToast('⚠️ 請先點擊右上角 ⚙️ 設定試算表 /exec 網址');
+            openSettingsModal();
           }
-          if (Array.isArray(data.questions) && data.questions.length) {
-            state.questions = data.questions;
+          return;
+        }
+        const btn = document.getElementById('syncNowBtn');
+        btn.disabled = true;
+        if (!silent) showToast('🔄 正在從 Google 試算表同步最新全科題庫...');
+
+        try {
+          const sep = url.indexOf('?') === -1 ? '?' : '&';
+          const resp = await fetch(url + sep + 'action=sync');
+          const data = await resp.json();
+          if (data && data.status === 'ok') {
+            if (Array.isArray(data.cards) && data.cards.length > 0) {
+              state.cards = data.cards;
+            }
+            if (Array.isArray(data.questions) && data.questions.length > 0) {
+              state.questions = data.questions.map(function (q) {
+                const isAdv = q.mode === 'advanced' || String(q.level || '').indexOf('進階') !== -1 || String(q.level || '').indexOf('情境') !== -1;
+                return Object.assign({}, q, { mode: isAdv ? 'advanced' : 'basic' });
+              });
+            }
+            rebuildSubjectsList();
+            saveStorage();
+            renderFilters();
+            refreshCurrentView();
+            showToast('✅ 同步完成！載入 ' + state.cards.length + ' 張概念卡、' + state.questions.length + ' 題選擇題');
+          } else {
+            throw new Error((data && data.message) || '回傳格式異常');
           }
+        } catch (err) {
+          if (!silent) showToast('⚠️ 同步失敗：' + err.message);
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      async function syncRecordToSheet(record) {
+        const url = getSavedGasUrl();
+        if (!url) return;
+        try {
+          const resp = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ records: [record] })
+          });
+          const data = await resp.json();
+          if (!data || data.status !== 'ok') throw new Error('寫入失敗');
+        } catch (err) {
+          pendingQueue.push(record);
           saveStorage();
+        }
+      }
+
+      async function flushPendingQueue() {
+        const url = getSavedGasUrl();
+        if (!url || !pendingQueue.length) return;
+        showToast('⏳ 正在補傳 ' + pendingQueue.length + ' 筆離線紀錄...');
+        try {
+          const resp = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ records: pendingQueue })
+          });
+          const data = await resp.json();
+          if (data && data.status === 'ok') {
+            pendingQueue = [];
+            saveStorage();
+            showToast('✅ 離線紀錄已全部補傳至試算表！');
+          } else {
+            throw new Error('補傳失敗');
+          }
+        } catch (err) {
+          showToast('⚠️ 補傳失敗，請確認網路連線後重試');
+        }
+      }
+
+      // =========================================================================
+      // 11. 設定視窗控制
+      // =========================================================================
+      function openSettingsModal() {
+        document.getElementById('gasUrlInput').value = getSavedGasUrl();
+        const msg = document.getElementById('settingsStatusMsg');
+        msg.classList.add('hidden');
+        document.getElementById('settingsModal').classList.remove('hidden');
+      }
+
+      function closeSettingsModal() {
+        document.getElementById('settingsModal').classList.add('hidden');
+      }
+
+      function showSettingsMsg(text, isError) {
+        const msg = document.getElementById('settingsStatusMsg');
+        msg.textContent = text;
+        msg.className = 'text-xs sm:text-sm font-semibold rounded-xl p-3 ' +
+          (isError ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200');
+        msg.classList.remove('hidden');
+      }
+
+      // =========================================================================
+      // 12. 事件綁定與初始化
+      // =========================================================================
+      function bindEvents() {
+        // 模式切換
+        document.querySelectorAll('.mode-tab').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            switchMode(btn.getAttribute('data-mode'));
+          });
+        });
+
+        // 搜尋框
+        const searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('input', function (e) {
+          ui.searchQuery = e.target.value;
+          document.getElementById('clearSearchBtn').classList.toggle('hidden', !ui.searchQuery);
+          refreshCurrentView();
+        });
+        document.getElementById('clearSearchBtn').addEventListener('click', function () {
+          ui.searchQuery = '';
+          searchInput.value = '';
+          document.getElementById('clearSearchBtn').classList.add('hidden');
+          refreshCurrentView();
+        });
+
+        // 依序 / 隨機切換
+        document.getElementById('shuffleBtn').addEventListener('click', function () {
+          ui.isShuffled = !ui.isShuffled;
           renderFilters();
           refreshCurrentView();
-          showToast(`✅ 同步完成！載入 ${state.cards.length} 張概念卡、${state.questions.length} 題選擇題`);
-        } else {
-          showToast('⚠️ 試算表回傳格式異常');
-        }
-      } catch (err) {
-        showToast('❌ 同步失敗，保留本機快取資料');
-      }
-    }
-
-    async function enqueueAndSyncRecord(record) {
-      const url = localStorage.getItem(GAS_URL_KEY);
-      if (!url) return;
-
-      pendingQueue.push(record);
-      saveStorage();
-
-      try {
-        await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ records: [...pendingQueue] })
+          showToast(ui.isShuffled ? '🔀 已切換為「隨機順序」' : '📋 已切換回「依序」');
         });
-        pendingQueue = [];
-        saveStorage();
-        showToast('☁️ 已自動同步回 Google 試算表');
-      } catch (err) {
-        saveStorage();
-        showToast(`⏳ 網路暫時離線，已加入待同步佇列（共 ${pendingQueue.length} 筆）`);
-      }
-    }
 
-    async function retryPendingQueue() {
-      const url = localStorage.getItem(GAS_URL_KEY);
-      if (!url) {
-        openSettingsModal();
-        return;
-      }
-      if (!pendingQueue.length) {
-        showToast('目前沒有待同步的離線紀錄');
-        return;
-      }
-      showToast(`☁️ 正在補傳 ${pendingQueue.length} 筆紀錄...`);
-      try {
-        await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ records: [...pendingQueue] })
+        // 概念卡控制
+        document.getElementById('fcQuickSelect').addEventListener('change', function (e) {
+          ui.fcIdx = Number(e.target.value) || 0;
+          renderFlashcard();
         });
-        const count = pendingQueue.length;
-        pendingQueue = [];
-        saveStorage();
-        showToast(`✅ 已成功補傳 ${count} 筆紀錄至試算表！`);
-      } catch (err) {
-        showToast('❌ 補傳失敗，請稍後再試');
+        document.getElementById('fcDirToggleBtn').addEventListener('click', function () {
+          ui.fcDirOpen = !ui.fcDirOpen;
+          document.getElementById('fcDirPanel').classList.toggle('hidden', !ui.fcDirOpen);
+          document.getElementById('fcDirToggleBtn').textContent = ui.fcDirOpen ? '📑 收合目錄' : '📑 展開目錄';
+          if (ui.fcDirOpen) renderFlashcardDirectory();
+        });
+        document.getElementById('fcDirCloseBtn').addEventListener('click', function () {
+          ui.fcDirOpen = false;
+          document.getElementById('fcDirPanel').classList.add('hidden');
+          document.getElementById('fcDirToggleBtn').textContent = '📑 展開目錄';
+        });
+        document.getElementById('fcResetFilterBtn').addEventListener('click', resetAllFilters);
+        document.getElementById('fcShowHintBtn').addEventListener('click', function () {
+          document.getElementById('fcHintText').classList.remove('hidden');
+          document.getElementById('fcShowHintBtn').classList.add('hidden');
+        });
+        document.getElementById('fcFlipBtn').addEventListener('click', toggleFlashcardFlip);
+        document.querySelectorAll('.fc-rate-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            rateCurrentCard(btn.getAttribute('data-rate'));
+          });
+        });
+        document.getElementById('fcPrevBtn').addEventListener('click', function () {
+          if (!ui.fcPool.length) return;
+          ui.fcIdx = (ui.fcIdx - 1 + ui.fcPool.length) % ui.fcPool.length;
+          renderFlashcard();
+        });
+        document.getElementById('fcNextBtn').addEventListener('click', function () {
+          if (!ui.fcPool.length) return;
+          ui.fcIdx = (ui.fcIdx + 1) % ui.fcPool.length;
+          renderFlashcard();
+        });
+
+        // 選擇題控制
+        document.getElementById('qzQuickSelect').addEventListener('change', function (e) {
+          ui.qzIdx = Number(e.target.value) || 0;
+          renderQuizQuestion();
+        });
+        document.getElementById('qzDirToggleBtn').addEventListener('click', function () {
+          ui.qzDirOpen = !ui.qzDirOpen;
+          document.getElementById('qzDirPanel').classList.toggle('hidden', !ui.qzDirOpen);
+          document.getElementById('qzDirToggleBtn').textContent = ui.qzDirOpen ? '📑 收合目錄' : '📑 展開目錄';
+          if (ui.qzDirOpen) renderQuizDirectory();
+        });
+        document.getElementById('qzDirCloseBtn').addEventListener('click', function () {
+          ui.qzDirOpen = false;
+          document.getElementById('qzDirPanel').classList.add('hidden');
+          document.getElementById('qzDirToggleBtn').textContent = '📑 展開目錄';
+        });
+        document.getElementById('qzResetFilterBtn').addEventListener('click', resetAllFilters);
+        document.querySelectorAll('.qz-rate-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (!ui.qzPool.length) return;
+            const q = ui.qzPool[ui.qzIdx];
+            const st = btn.getAttribute('data-qzrate');
+            q.status = st;
+            if (st === '🟢 綠燈') q.errorReason = '';
+            const stBadge = document.getElementById('qzStatusBadge');
+            stBadge.textContent = st;
+            stBadge.className = 'text-xs font-bold px-3 py-1 rounded-full ' + getStatusBadgeClass(st);
+            saveStorage();
+            renderFilters();
+            renderQuizDirectory();
+            syncRecordToSheet({
+              id: q.id, subject: q.subject, mode: q.mode, target: 'question',
+              question: q.question, status: q.status, errorReason: q.errorReason || '',
+              reviewCount: q.reviewCount || 1, lastReview: getTodayStr()
+            });
+            showToast('已更新本題熟練度為 ' + st);
+          });
+        });
+        document.getElementById('qzPrevBtn').addEventListener('click', function () {
+          if (!ui.qzPool.length) return;
+          ui.qzIdx = (ui.qzIdx - 1 + ui.qzPool.length) % ui.qzPool.length;
+          renderQuizQuestion();
+        });
+        document.getElementById('qzNextBtn').addEventListener('click', function () {
+          if (!ui.qzPool.length) return;
+          ui.qzIdx = (ui.qzIdx + 1) % ui.qzPool.length;
+          renderQuizQuestion();
+        });
+
+        // 考前攻略控制
+        document.querySelectorAll('.guide-scope-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            ui.guideScope = btn.getAttribute('data-scope');
+            renderGuideView();
+          });
+        });
+        document.getElementById('copyMarkdownBtn').addEventListener('click', exportMarkdownGuide);
+        document.getElementById('printGuideBtn').addEventListener('click', function () { window.print(); });
+
+        // 頂部同步與設定按鈕
+        document.getElementById('syncNowBtn').addEventListener('click', function () { syncFromSheet(false); });
+        document.getElementById('pendingSyncBtn').addEventListener('click', flushPendingQueue);
+        document.getElementById('openSettingsBtn').addEventListener('click', openSettingsModal);
+        document.getElementById('closeSettingsBtn').addEventListener('click', closeSettingsModal);
+        document.getElementById('settingsModal').addEventListener('click', function (e) {
+          if (e.target.id === 'settingsModal') closeSettingsModal();
+        });
+
+        document.getElementById('testConnectionBtn').addEventListener('click', async function () {
+          const url = document.getElementById('gasUrlInput').value.trim();
+          if (!url) {
+            showSettingsMsg('請先貼上結尾為 /exec 的網址', true);
+            return;
+          }
+          showSettingsMsg('正在測試連線...', false);
+          try {
+            const sep = url.indexOf('?') === -1 ? '?' : '&';
+            const resp = await fetch(url + sep + 'action=ping');
+            const data = await resp.json();
+            if (data && data.status === 'ok') {
+              showSettingsMsg('✅ 連線成功！' + (data.message || '後台運作正常'), false);
+            } else {
+              showSettingsMsg('⚠️ 連線異常，請確認部署權限已設為「所有人」', true);
+            }
+          } catch (err) {
+            showSettingsMsg('⚠️ 連線失敗：' + err.message, true);
+          }
+        });
+
+        document.getElementById('saveSettingsBtn').addEventListener('click', function () {
+          const url = document.getElementById('gasUrlInput').value.trim();
+          localStorage.setItem(GAS_URL_KEY, url);
+          closeSettingsModal();
+          if (url) {
+            syncFromSheet(false);
+          } else {
+            showToast('已清除試算表網址設定');
+          }
+        });
+
+        document.getElementById('clearQueueBtn').addEventListener('click', function () {
+          pendingQueue = [];
+          saveStorage();
+          showSettingsMsg('已清空離線待同步佇列', false);
+        });
+
+        // 鍵盤快捷鍵（概念學習卡）
+        document.addEventListener('keydown', function (e) {
+          if (ui.mode !== 'flashcard') return;
+          const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+          if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+          if (e.code === 'Space') {
+            e.preventDefault();
+            toggleFlashcardFlip();
+          } else if (e.code === 'ArrowRight') {
+            if (!ui.fcPool.length) return;
+            ui.fcIdx = (ui.fcIdx + 1) % ui.fcPool.length;
+            renderFlashcard();
+          } else if (e.code === 'ArrowLeft') {
+            if (!ui.fcPool.length) return;
+            ui.fcIdx = (ui.fcIdx - 1 + ui.fcPool.length) % ui.fcPool.length;
+            renderFlashcard();
+          }
+        });
       }
-    }
 
-    function confirmResetCache() {
-      state.subjects = [...DEFAULT_SUBJECTS];
-      state.cards = structuredClone(DEFAULT_CARDS);
-      state.questions = structuredClone(DEFAULT_QUESTIONS);
-      pendingQueue = [];
-      saveStorage();
-      renderFilters();
-      refreshCurrentView();
-      closeSettingsModal();
-      showToast('🔄 已重置為內建 9 科初始資料');
-    }
-
-    // =========================================================================
-    // 10. 事件綁定與啟動
-    // =========================================================================
-    function initEvents() {
-      document.querySelectorAll('.mode-tab').forEach(btn => {
-        btn.addEventListener('click', () => switchMode(btn.dataset.mode));
-      });
-      document.getElementById('openSettingsBtn').addEventListener('click', openSettingsModal);
-      document.getElementById('settingsModal').addEventListener('click', (e) => {
-        if (e.target.id === 'settingsModal') closeSettingsModal();
-      });
-      document.getElementById('fcCardInner').addEventListener('click', toggleFlip);
-
-      // 鍵盤快捷鍵（概念學習模式）
-      document.addEventListener('keydown', (e) => {
-        if (ui.mode !== 'flashcard') return;
-        if (!document.getElementById('settingsModal').classList.contains('hidden')) return;
-        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
-
-        if (e.code === 'Space') {
-          e.preventDefault();
-          toggleFlip();
-        } else if (e.code === 'ArrowRight') {
-          nextFlashcard();
-        } else if (e.code === 'ArrowLeft') {
-          prevFlashcard();
-        }
-      });
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
+      // 啟動
       loadStorage();
-      initEvents();
-      renderFilters();
-      renderKPI();
-      updateConnUI();
+      bindEvents();
       switchMode('flashcard');
-    });
+      if (getSavedGasUrl()) {
+        syncFromSheet(true);
+      }
+    })();
   </script>
 </body>
 </html>
